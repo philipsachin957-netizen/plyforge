@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/src/app/studio/page.tsx"
+        ],
+        "createdAt": "2026-12-17T18:24:20.299Z",
+        "reason": "user confirmed: left rail active state explicitly specifies a 2px warm-amber left indicator bar"
+      }
+    ]
+  }
+}

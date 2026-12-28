@@ -1,0 +1,12 @@
+# Ignore temporary, build, and secret files
+node_modules/
+.next/
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+.env
+.env.local
+.DS_Store
+Thumbs.db

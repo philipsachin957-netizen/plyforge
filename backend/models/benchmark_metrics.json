@@ -1,0 +1,38 @@
+{
+  "dataset": {
+    "total_samples": 15000,
+    "train_samples": 12000,
+    "val_samples": 3000,
+    "materials": [
+      "T300/5208 Carbon/Epoxy",
+      "E-Glass/Epoxy"
+    ],
+    "ply_counts": [
+      8,
+      16,
+      32
+    ]
+  },
+  "training": {
+    "device": "cpu",
+    "epochs": 140,
+    "batch_size": 256,
+    "train_time_seconds": 133.14,
+    "parameter_count": 582786
+  },
+  "validation_metrics": {
+    "overall_r2": 0.98704,
+    "failure_load_capacity_r2": 0.97533,
+    "failure_load_capacity_mae_n_per_m": 23307.36,
+    "failure_load_capacity_mae_kn_per_m": 23.307,
+    "max_tsai_wu_r2": 0.99874,
+    "max_tsai_wu_mae": 0.09217
+  },
+  "inference_benchmark_per_1000": {
+    "exact_clt_sequential_ms": 384.676,
+    "exact_clt_vectorized_ms": 12.915,
+    "pytorch_mlp_cpu_ms": 11.081,
+    "speedup_vs_exact_clt_sequential": 34.72,
+    "speedup_vs_exact_clt_vectorized": 1.17
+  }
+}

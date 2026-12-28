@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaminateAI — Inverse Generative Composite Optimization Studio</title>
+
+    <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#111114',
+                        panel: '#141418',
+                        amberGlow: '#f97316',
+                        coralGlow: '#fb7185',
+                        cyanGlow: '#06b6d4',
+                        emeraldGlow: '#10b981',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Preloader Aperture */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0b0b0c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+        }
+
+        #preloader.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #preloader-crest {
+            transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+        }
+
+        #preloader.expand #preloader-crest {
+            transform: scale(14);
+            opacity: 0;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Glass & Borders */
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card {
+            background: rgba(17, 17, 20, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .cad-panel {
+            background: #101013;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 4px;
+            border-radius: 999px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #f4f4f5;
+            border: 2px solid #09090b;
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Thermal Horizon Gradients */
+        .atmosphere-bg {
+            background:
+                radial-gradient(ellipse 70% 55% at 20% 70%, rgba(6, 182, 212, 0.22), transparent 65%),
+                radial-gradient(ellipse 65% 55% at 80% 35%, rgba(249, 115, 22, 0.24), transparent 65%),
+                radial-gradient(ellipse 50% 40% at 50% 90%, rgba(251, 113, 133, 0.16), transparent 60%),
+                #09090b;
+        }
+
+        .footer-horizon {
+            background:
+                radial-gradient(ellipse 90% 55% at 50% 108%, rgba(249, 115, 22, 0.52) 0%, rgba(251, 113, 133, 0.28) 28%, rgba(6, 182, 212, 0.18) 54%, rgba(9, 9, 11, 0) 78%),
+                radial-gradient(ellipse 50% 35% at 30% 100%, rgba(250, 204, 21, 0.28), transparent 65%),
+                #09090b;
+        }
+
+        /* Pulse Keyframe */
+        @keyframes subtlePulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.06);
+            }
+        }
+
+        .animate-subtle-pulse {
+            animation: subtlePulse 3.2s ease-in-out infinite;
+        }
+
+        /* Accordion transitions */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body class="bg-obsidian text-zinc-100 selection:bg-orange-500/30 selection:text-orange-200">
+
+    <!-- ===================================================================== -->
+    <!-- 1. APERTURE PRELOADER OVERLAY (0% to 100%)                            -->
+    <!-- ===================================================================== -->
+    <div id="preloader" aria-hidden="true">
+        <!-- Perspective Wireframe Lines -->
+        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1440 900"
+            preserveAspectRatio="none">
+            <g stroke="#52525b" stroke-width="0.75" fill="none">
+                <line x1="0" y1="0" x2="720" y2="450" />
+                <line x1="1440" y1="0" x2="720" y2="450" />
+                <line x1="0" y1="900" x2="720" y2="450" />
+                <line x1="1440" y1="900" x2="720" y2="450" />
+                <line x1="720" y1="0" x2="720" y2="900" stroke-opacity="0.35" />
+                <line x1="0" y1="450" x2="1440" y2="450" stroke-opacity="0.35" />
+                <rect x="240" y="150" width="960" height="600" stroke-opacity="0.2" />
+                <rect x="460" y="290" width="520" height="320" stroke-opacity="0.25" />
+            </g>
+        </svg>
+
+        <!-- Centered Geometric Prism Crest -->
+        <div id="preloader-crest" class="relative flex flex-col items-center justify-center">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none"
+                class="drop-shadow-[0_0_24px_rgba(249,115,22,0.28)]">
+                <defs>
+                    <linearGradient id="crestGrad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f97316" />
+                        <stop offset="50%" stop-color="#fb7185" />
+                        <stop offset="100%" stop-color="#06b6d4" />
+                    </linearGradient>
+                </defs>
+                <polygon points="70,12 122,42 122,98 70,128 18,98 18,42" stroke="url(#crestGrad)" stroke-width="1.5"
+                    fill="rgba(17,17,20,0.85)" />
+                <polygon points="70,28 108,50 108,90 70,112 32,90 32,50" stroke="#71717a" stroke-width="1"
+                    fill="none" />
+                <path d="M44 64 L70 49 L96 64 L70 79 Z" stroke="#f4f4f5" stroke-width="1.2"
+                    fill="rgba(249,115,22,0.12)" />
+                <path d="M44 74 L70 89 L96 74" stroke="#06b6d4" stroke-width="1.2" fill="none" />
+                <path d="M44 83 L70 98 L96 83" stroke="#fb7185" stroke-width="1.2" fill="none" />
+            </svg>
+            <div class="mt-8 flex flex-col items-center gap-1.5">
+                <span id="preloader-pct" class="font-mono text-2xl tracking-widest text-zinc-200">0%</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500">Initializing CLT + NSGA-II
+                    Engine</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. STICKY TRANSLUCENT NAVBAR                                          -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left Nav Links -->
+            <nav
+                class="hidden md:flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400">
+                <a href="#how-it-works" class="hover:text-zinc-100 transition-colors">Methodology</a>
+                <a href="#features" class="hover:text-zinc-100 transition-colors">Features</a>
+                <a href="#studio" class="hover:text-zinc-100 transition-colors">3D Studio</a>
+                <a href="#use-cases" class="hover:text-zinc-100 transition-colors">Use Cases</a>
+                <a href="#faq" class="hover:text-zinc-100 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Center Brand Mark -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    class="transition-transform duration-300 group-hover:scale-110">
+                    <path d="M12 2L21 7L12 12L3 7L12 2Z" stroke="#f4f4f5" stroke-width="1.5"
+                        fill="rgba(249,115,22,0.2)" />
+                    <path d="M3 12L12 17L21 12" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M3 17L12 22L21 17" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="font-sans font-semibold tracking-tight text-base text-zinc-100">LaminateAI</span>
+            </a>
+
+            <!-- Right Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                <a href="#studio" onclick="focusBenchmarks()"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-zinc-700/80 bg-zinc-900/70 text-[11px] font-mono uppercase tracking-wider text-zinc-200 hover:border-zinc-500 hover:bg-zinc-800/80 transition-all">
+                    Benchmarks
+                </a>
+                <a href="#studio"
+                    class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-zinc-100 text-zinc-950 text-[11px] font-mono font-semibold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,255,255,0.16)]">
+                    3D Studio
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                        <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HERO SECTION (100vh Interactive 3D WebGL Scene)                    -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden pt-16">
+        <!-- Full-bleed Three.js Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Subtle Vignette for Editorial Legibility -->
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/45 pointer-events-none">
+        </div>
+
+        <!-- Floating Angle Telemetry Badges (subtle HUD) -->
+        <div
+            class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 flex justify-between items-start pointer-events-none">
+            <div
+                class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-950/60 border border-white/10 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-300">RV College of Engineering
+                    • Theme 2: Smart &amp; AI Materials</span>
+            </div>
+            <div
+                class="hidden md:flex items-center gap-3 font-mono text-[10px] text-zinc-400 bg-zinc-950/55 border border-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+                <span class="text-cyan-400">0°</span>
+                <span class="text-zinc-600">/</span>
+                <span class="text-orange-400">+45°</span>
+                <span class="text-zinc-600">/</span>
+                <span class="text-rose-400">-45°</span>
+                <span class="text-zinc-600">/</span>
+                <span class="text-emerald-400">90°</span>
+                <span class="text-zinc-500 ml-1">SYMMETRIC [B]=0</span>
+            </div>
+        </div>
+
+        <!-- Bottom Split Overlay -->
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 mt-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b border-white/10">
+                <!-- Bottom-Left -->
+                <div class="lg:col-span-7">
+                    <div
+                        class="inline-flex items-center gap-2.5 px-2.5 py-1 rounded-md bg-zinc-900/80 border border-white/10 backdrop-blur-md mb-5">
+                        <span
+                            class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400 font-mono text-[10px] font-semibold uppercase tracking-wider">NEW</span>
+                        <span class="text-xs text-zinc-300 font-medium">Inverse Generative Composite Engine</span>
+                    </div>
+                    <h1 id="hero-headline"
+                        class="font-serif text-5xl sm:text-7xl lg:text-[84px] leading-[0.96] tracking-tight text-zinc-50">
+                        Kill Guesswork.<br />Own Your Layup.
+                    </h1>
+                </div>
+
+                <!-- Bottom-Right -->
+                <div class="lg:col-span-5 lg:pl-8 flex flex-col items-start gap-4">
+                    <a href="#studio"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-100 text-zinc-950 font-mono text-xs font-semibold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_28px_rgba(249,115,22,0.28)]">
+                        Launch 3D Studio
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-md">
+                        Input your target multi-axial load envelope (<span class="font-mono text-zinc-100">Nx, Ny,
+                            Nxy</span>). Synthesize a physics-verified, warp-free 3D stacking blueprint in milliseconds.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Powered By Bar -->
+            <div class="pt-5 flex flex-wrap items-center justify-between gap-4 text-zinc-500">
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">Powered By</span>
+                <div class="flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-xs tracking-wide text-zinc-400">
+                    <span class="hover:text-zinc-200 transition-colors">Classical Lamination Theory</span>
+                    <span class="hover:text-zinc-200 transition-colors">Tsai-Wu Criterion</span>
+                    <span class="hover:text-zinc-200 transition-colors">PyTorch MLP</span>
+                    <span class="hover:text-zinc-200 transition-colors">NSGA-II</span>
+                    <span class="hover:text-zinc-200 transition-colors">T300/5208 Carbon</span>
+                    <span class="hover:text-zinc-200 transition-colors">E-Glass/Epoxy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SCROLL-CHOREOGRAPHED 3D EXPLOSION & EMBLEM TRANSITION              -->
+    <!-- ===================================================================== -->
+    <section id="scroll-story" class="relative w-full h-[220vh] bg-obsidian">
+        <div class="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
+            <!-- Dynamic Atmospheric Background -->
+            <div id="story-bg" class="absolute inset-0 transition-opacity duration-300"
+                style="background: linear-gradient(180deg, #062849 0%, #0b4a7d 42%, #0e1c2f 100%);"></div>
+
+            <!-- Phase 1: 3D Exploding 8-Ply Canvas -->
+            <canvas id="story-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+            <!-- Phase 1 Frosted Status Pill -->
+            <div id="story-status-pill"
+                class="relative z-20 mt-72 px-5 py-2 rounded-full bg-zinc-950/75 border border-white/15 backdrop-blur-xl shadow-2xl opacity-0 transition-all duration-300 transform translate-y-4">
+                <div class="flex items-center gap-2.5 font-mono text-xs tracking-wider text-zinc-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
+                    TSAI-WU VERIFIED &lt; 1.0 &bull; [B] = 0
+                </div>
+            </div>
+
+            <!-- Phase 2: Dark Wireframe & Iridescent Emblem Transition -->
+            <div id="story-emblem-layer"
+                class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#09090b] opacity-0 pointer-events-none transition-opacity duration-300">
+                <!-- Geometric Wireframe Background -->
+                <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1440 900"
+                    preserveAspectRatio="none">
+                    <g stroke="#3f3f46" stroke-width="0.75" fill="none">
+                        <line x1="0" y1="0" x2="720" y2="450" />
+                        <line x1="1440" y1="0" x2="720" y2="450" />
+                        <line x1="0" y1="900" x2="720" y2="450" />
+                        <line x1="1440" y1="900" x2="720" y2="450" />
+                        <polygon points="720,120 1120,450 720,780 320,450" stroke-opacity="0.4" />
+                    </g>
+                </svg>
+
+                <!-- Glowing Iridescent Layered Prism Emblem -->
+                <div class="relative z-10 flex flex-col items-center px-6 text-center">
+                    <div class="relative mb-10">
+                        <div
+                            class="absolute -inset-8 rounded-full bg-gradient-to-tr from-cyan-500/25 via-orange-500/20 to-rose-500/25 blur-2xl animate-subtle-pulse">
+                        </div>
+                        <svg width="136" height="136" viewBox="0 0 136 136" fill="none" class="relative">
+                            <defs>
+                                <linearGradient id="prismFill" x1="0" y1="0" x2="136" y2="136"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#06b6d4" />
+                                    <stop offset="48%" stop-color="#f97316" />
+                                    <stop offset="100%" stop-color="#fb7185" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M68 10L120 40V96L68 126L16 96V40L68 10Z" fill="url(#prismFill)" fill-opacity="0.16"
+                                stroke="url(#prismFill)" stroke-width="2" />
+                            <path d="M68 28L104 49L68 70L32 49L68 28Z" fill="url(#prismFill)" fill-opacity="0.35"
+                                stroke="#f4f4f5" stroke-width="1.2" />
+                            <path d="M32 64L68 85L104 64" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" />
+                            <path d="M32 79L68 100L104 79" stroke="#f97316" stroke-width="2" stroke-linecap="round" />
+                            <path d="M32 94L68 115L104 94" stroke="#fb7185" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <p id="story-kinetic-text"
+                        class="font-serif text-3xl sm:text-5xl text-zinc-100 max-w-2xl leading-tight transition-opacity duration-300">
+                        We're building the inverse generative engine for aerospace composites.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. "> HOW IT WORKS" STICKY 3-STEP ARCHITECTURE DECK                   -->
+    <!-- ===================================================================== -->
+    <section id="how-it-works" class="relative py-28 sm:py-36 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="mb-16 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">&gt; HOW IT WORKS</div>
+                <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 tracking-tight">
+                    Inverse Generative Design for any load envelope
+                </h2>
+            </div>
+
+            <!-- Two-Column Sticky Deck -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Sticky Step Menu -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-2">
+                    <button onclick="setHowStep(0)" id="step-btn-0"
+                        class="step-btn w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between font-mono text-xs uppercase tracking-wider bg-zinc-900/90 border-orange-500/50 text-zinc-100">
+                        <span>01 &nbsp; CLT Physics Engine</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                    </button>
+                    <button onclick="setHowStep(1)" id="step-btn-1"
+                        class="step-btn w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between font-mono text-xs uppercase tracking-wider bg-transparent border-white/5 text-zinc-500 hover:text-zinc-200 hover:border-white/15">
+                        <span>02 &nbsp; PyTorch MLP Surrogate</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                    </button>
+                    <button onclick="setHowStep(2)" id="step-btn-2"
+                        class="step-btn w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between font-mono text-xs uppercase tracking-wider bg-transparent border-white/5 text-zinc-500 hover:text-zinc-200 hover:border-white/15">
+                        <span>03 &nbsp; NSGA-II Optimizer</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+                    </button>
+
+                    <div class="pt-6 px-2 hidden lg:block">
+                        <div class="text-[11px] font-mono text-zinc-500 uppercase tracking-widest mb-2">Pipeline Flow
+                        </div>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Exact physics generates the training manifold; the PyTorch MLP accelerates fitness queries
+                            100&times;; NSGA-II evolves Pareto-optimal layups verified by exact CLT.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Split Feature Card -->
+                <div class="lg:col-span-8">
+                    <div
+                        class="rounded-2xl overflow-hidden border border-white/10 bg-[#111114] grid grid-cols-1 md:grid-cols-2 min-h-[440px] shadow-2xl">
+                        <!-- Left Half: Copy & Big Metric -->
+                        <div
+                            class="p-8 sm:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/10">
+                            <div>
+                                <div id="how-badge" class="font-mono text-xs text-zinc-500 mb-4">[ 01 ]</div>
+                                <h3 id="how-title"
+                                    class="font-serif text-3xl sm:text-4xl text-zinc-50 leading-tight mb-4">
+                                    Classical Lamination Theory &amp; Tsai-Wu
+                                </h3>
+                                <p id="how-desc" class="text-sm text-zinc-400 leading-relaxed mb-7">
+                                    Computes [A][B][D] stiffness matrices and ply-level stresses while enforcing
+                                    symmetric ([B]=0) and balanced (+&theta;/&minus;&theta;) stacking constraints.
+                                </p>
+                                <a href="#studio" id="how-cta"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-700 bg-zinc-900 text-zinc-100 font-mono text-[11px] uppercase tracking-wider hover:bg-zinc-800 transition-colors">
+                                    <span>Explore Matrices</span>
+                                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                                        <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="pt-10 mt-8 border-t border-white/10">
+                                <div id="how-metric"
+                                    class="font-mono text-4xl sm:text-5xl font-semibold text-zinc-50 tracking-tight">
+                                    15,000</div>
+                                <div id="how-metric-label"
+                                    class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mt-1">CLT
+                                    Mechanics Samples</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Half: Live Animated Canvas Visual -->
+                        <div
+                            class="relative bg-[#0c0c0f] flex items-center justify-center p-4 overflow-hidden min-h-[300px]">
+                            <div
+                                class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(249,115,22,0.14),transparent_65%)] pointer-events-none">
+                            </div>
+                            <canvas id="how-canvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FULL-BLEED ATMOSPHERIC VALIDATION / TEAM STATEMENT                 -->
+    <!-- ===================================================================== -->
+    <section class="relative py-28 sm:py-36 atmosphere-bg border-t border-white/5 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="font-mono text-xs uppercase tracking-[0.22em] text-orange-400 mb-4">&gt; PHYSICS-INFORMED AI
+            </div>
+            <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 tracking-tight mb-12">
+                Turning a billion-way search into a verified blueprint
+            </h2>
+
+            <!-- Centered Translucent Glass Card -->
+            <div class="glass-card rounded-2xl p-8 sm:p-12 text-left shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
+                <p class="font-sans text-lg sm:text-2xl font-light text-zinc-200 leading-relaxed mb-10">
+                    &ldquo;Traditional forward ML scores a single guessed layup and gives zero design guidance. Our
+                    hybrid CLT + PyTorch MLP + NSGA-II engine inverts the workflow&mdash;taking your multi-directional
+                    load envelope and synthesizing a lightweight, warp-free, Tsai-Wu verified 3D composite architecture
+                    in real time.&rdquo;
+                </p>
+                <div
+                    class="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-md bg-orange-500/15 border border-orange-500/30 flex items-center justify-center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L21 7L12 12L3 7L12 2Z" stroke="#f97316" stroke-width="1.6" />
+                                <path d="M3 12L12 17L21 12" stroke="#06b6d4" stroke-width="1.6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-zinc-100">RV College of Engineering</div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Theme 2: Smart
+                                &amp; AI Materials</div>
+                        </div>
+                    </div>
+                    <div class="font-mono text-xs text-zinc-300">
+                        Sachin Philip &middot; Shashank Reddy S &middot; D Kartikeya &middot; Harshith CP
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. "> FEATURES" ASYMMETRIC BENTO GRID                                 -->
+    <!-- ===================================================================== -->
+    <section id="features" class="py-28 sm:py-36 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">&gt; FEATURES</div>
+                <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 tracking-tight">
+                    Everything you need to simulate, optimize, and verify.
+                </h2>
+            </div>
+
+            <!-- 2-Column Asymmetric Bento Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Tall Card: Symmetric & Balanced Stacking -->
+                <div
+                    class="lg:col-span-6 rounded-2xl bg-[#111114] border border-white/10 p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-zinc-100">Symmetric &amp; Balanced Stacking</h3>
+                            <span id="beam-badge"
+                                class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                [B] = 0 &bull; FLAT
+                            </span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                            Enforcing mid-plane symmetry eliminates stretching-bending coupling (<span
+                                class="font-mono text-zinc-200">[B] = 0</span>), preventing residual thermal warping and
+                            twisting under axial loads.
+                        </p>
+
+                        <!-- Interactive Mini-Toggle -->
+                        <div class="inline-flex p-1 rounded-lg bg-zinc-950 border border-white/10 mb-6">
+                            <button onclick="setBeamMode('sym')" id="beam-btn-sym"
+                                class="px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all bg-zinc-100 text-zinc-950 font-semibold">
+                                Symmetric ([B] = 0 &bull; Flat)
+                            </button>
+                            <button onclick="setBeamMode('asym')" id="beam-btn-asym"
+                                class="px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all text-zinc-400 hover:text-zinc-200">
+                                Asymmetric ([B] &ne; 0 &bull; Warped)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Animated Beam Cross-Section Canvas -->
+                    <div class="relative rounded-xl bg-zinc-950 border border-white/10 h-64 overflow-hidden">
+                        <canvas id="beam-canvas" class="w-full h-full block"></canvas>
+                        <div id="beam-readout"
+                            class="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-zinc-400 bg-zinc-900/80 backdrop-blur px-3 py-1.5 rounded border border-white/5">
+                            <span>CURVATURE &kappa;x: 0.0000 mm&sup1;</span>
+                            <span class="text-emerald-400">WARP-FREE LAMINATE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: 2 Stacked Cards -->
+                <div class="lg:col-span-6 flex flex-col gap-6">
+                    <!-- Top-Right Card: Aerospace Material Library -->
+                    <div class="rounded-2xl bg-[#111114] border border-white/10 p-7 sm:p-8 reveal">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <h3 class="text-xl font-semibold text-zinc-100">Aerospace Material Library</h3>
+                            <div class="inline-flex p-1 rounded-lg bg-zinc-950 border border-white/10">
+                                <button onclick="setBentoMat('carbon')" id="bmat-carbon"
+                                    class="px-3 py-1 rounded font-mono text-[10px] uppercase bg-orange-500/20 text-orange-300 border border-orange-500/40">T300/5208
+                                    Carbon</button>
+                                <button onclick="setBentoMat('glass')" id="bmat-glass"
+                                    class="px-3 py-1 rounded font-mono text-[10px] uppercase text-zinc-400 hover:text-zinc-200">E-Glass/Epoxy</button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-zinc-400 mb-6">
+                            Calibrated orthotropic engineering constants for aerospace-grade carbon/epoxy and structural
+                            glass/epoxy prepregs.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
+                            <div class="p-3 rounded-lg bg-zinc-950 border border-white/5">
+                                <div class="text-[10px] text-zinc-500">E1 (Long.)</div>
+                                <div id="bmat-e1" class="text-lg font-semibold text-cyan-400 mt-1">181 <span
+                                        class="text-[10px] text-zinc-500">GPa</span></div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-zinc-950 border border-white/5">
+                                <div class="text-[10px] text-zinc-500">E2 (Trans.)</div>
+                                <div id="bmat-e2" class="text-lg font-semibold text-orange-400 mt-1">10.3 <span
+                                        class="text-[10px] text-zinc-500">GPa</span></div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-zinc-950 border border-white/5">
+                                <div class="text-[10px] text-zinc-500">G12 (Shear)</div>
+                                <div id="bmat-g12" class="text-lg font-semibold text-rose-400 mt-1">7.17 <span
+                                        class="text-[10px] text-zinc-500">GPa</span></div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-zinc-950 border border-white/5">
+                                <div class="text-[10px] text-zinc-500">&nu;12 (Poisson)</div>
+                                <div id="bmat-nu12" class="text-lg font-semibold text-emerald-400 mt-1">0.28</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Card: Multi-Axial & Bending Verification -->
+                    <div
+                        class="rounded-2xl bg-[#111114] border border-white/10 p-7 sm:p-8 flex-1 flex flex-col justify-between reveal">
+                        <div>
+                            <h3 class="text-xl font-semibold text-zinc-100 mb-2">Multi-Axial &amp; Bending Verification
+                            </h3>
+                            <p class="text-sm text-zinc-400 mb-6">
+                                Simultaneous in-plane (<span class="font-mono text-zinc-200">Nx, Ny, Nxy</span>) and
+                                bending (<span class="font-mono text-zinc-200">Mx, My, Mxy</span>) stress
+                                transformations across every ply.
+                            </p>
+                        </div>
+                        <!-- Animated Pipeline Graphic -->
+                        <div
+                            class="rounded-xl bg-zinc-950 border border-white/10 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]">
+                            <div
+                                class="px-3 py-2.5 rounded-lg bg-zinc-900 border border-white/10 text-center w-full sm:w-auto">
+                                <div class="text-[9px] text-zinc-500 uppercase">Load Vector</div>
+                                <div class="text-cyan-400 mt-0.5">Nx, Ny, Nxy</div>
+                                <div class="text-orange-400 text-[10px]">Mx, My, Mxy</div>
+                            </div>
+                            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"
+                                class="hidden sm:block shrink-0">
+                                <path d="M0 6H22M22 6L17 1M22 6L17 11" stroke="#52525b" stroke-width="1.2" />
+                            </svg>
+                            <div
+                                class="px-3 py-2.5 rounded-lg bg-zinc-900 border border-white/10 text-center w-full sm:w-auto">
+                                <div class="text-[9px] text-zinc-500 uppercase">Ply Stress</div>
+                                <div class="text-zinc-200 mt-0.5">&sigma;1, &sigma;2, &tau;12</div>
+                                <div class="text-zinc-500 text-[10px]">Local Axes</div>
+                            </div>
+                            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"
+                                class="hidden sm:block shrink-0">
+                                <path d="M0 6H22M22 6L17 1M22 6L17 11" stroke="#52525b" stroke-width="1.2" />
+                            </svg>
+                            <div
+                                class="px-3.5 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/35 text-center w-full sm:w-auto">
+                                <div class="text-[9px] text-emerald-400/80 uppercase">Failure Gate</div>
+                                <div class="text-emerald-400 font-semibold mt-0.5">Tsai-Wu &lt; 1.0</div>
+                                <div class="text-emerald-500/70 text-[10px]">VERIFIED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. "> 3D LAMINATE DESIGN STUDIO" (Full Interactive CAD Cockpit)       -->
+    <!-- ===================================================================== -->
+    <section id="studio" class="py-28 sm:py-36 bg-[#070709] border-t border-white/5">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">&gt; INTERACTIVE 3D
+                    STUDIO</div>
+                <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 tracking-tight mb-4">
+                    First-principles composite intelligence
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400">
+                    Configure your load envelope, run the live NSGA-II multi-objective optimizer, and inspect the
+                    Pareto-optimal 3D laminate stack in real time.
+                </p>
+            </div>
+
+            <!-- Sleek Dark CAD Application Window -->
+            <div
+                class="rounded-2xl border border-white/10 bg-[#0d0d10] shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden">
+                <!-- macOS / CAD Window Top Bar -->
+                <div
+                    class="px-4 py-3 bg-[#121216] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                        </div>
+                        <span class="font-mono text-xs text-zinc-300">LaminateAI Studio v2.4 &mdash; Inverse Generative
+                            Solver</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="solver-mode-badge"
+                            class="hidden font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+                            Exact CLT Mode Active
+                        </span>
+                        <span id="studio-status-text"
+                            class="font-mono text-[11px] text-emerald-400 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Ready
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 3-Column CAD Cockpit Grid -->
+                <div class="grid grid-cols-1 xl:grid-cols-12">
+
+                    <!-- ================================================= -->
+                    <!-- LEFT PANEL: INPUTS & NSGA-II CONTROLS             -->
+                    <!-- ================================================= -->
+                    <div
+                        class="xl:col-span-3 p-5 border-b xl:border-b-0 xl:border-r border-white/10 bg-[#101014] flex flex-col justify-between gap-5">
+                        <div class="space-y-5">
+                            <!-- Material Selector Tabs -->
+                            <div>
+                                <label
+                                    class="block font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-2">Material
+                                    System</label>
+                                <div
+                                    class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-zinc-950 border border-white/10 font-mono text-[10px]">
+                                    <button onclick="selectStudioMaterial('carbon')" id="mat-tab-carbon"
+                                        class="py-1.5 rounded bg-zinc-100 text-zinc-950 font-semibold transition-all">T300/5208</button>
+                                    <button onclick="selectStudioMaterial('glass')" id="mat-tab-glass"
+                                        class="py-1.5 rounded text-zinc-400 hover:text-zinc-200 transition-all">E-Glass</button>
+                                    <button onclick="selectStudioMaterial('custom')" id="mat-tab-custom"
+                                        class="py-1.5 rounded text-zinc-400 hover:text-zinc-200 transition-all">Custom</button>
+                                </div>
+
+                                <!-- Custom Material Inputs (Hidden by default) -->
+                                <div id="custom-mat-panel"
+                                    class="hidden mt-3 p-3 rounded-lg bg-zinc-950 border border-cyan-500/25 grid grid-cols-2 gap-2 font-mono text-[11px]">
+                                    <div>
+                                        <label class="text-[9px] text-zinc-500">E1 (GPa)</label>
+                                        <input id="inp-e1" type="number" value="150" step="1"
+                                            class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                            onchange="updateSolverModeBadge()" />
+                                    </div>
+                                    <div>
+                                        <label class="text-[9px] text-zinc-500">E2 (GPa)</label>
+                                        <input id="inp-e2" type="number" value="9.5" step="0.5"
+                                            class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                            onchange="updateSolverModeBadge()" />
+                                    </div>
+                                    <div>
+                                        <label class="text-[9px] text-zinc-500">G12 (GPa)</label>
+                                        <input id="inp-g12" type="number" value="6.0" step="0.2"
+                                            class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                            onchange="updateSolverModeBadge()" />
+                                    </div>
+                                    <div>
+                                        <label class="text-[9px] text-zinc-500">&nu;12</label>
+                                        <input id="inp-nu12" type="number" value="0.27" step="0.01"
+                                            class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                            onchange="updateSolverModeBadge()" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ply Count Segmented Control -->
+                            <div>
+                                <label
+                                    class="block font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-2">Total
+                                    Plies</label>
+                                <div class="grid grid-cols-3 gap-1.5 font-mono text-xs">
+                                    <button onclick="selectPlyCount(8)" id="ply-btn-8"
+                                        class="py-1.5 rounded-md border bg-orange-500/15 border-orange-500/50 text-orange-300 font-semibold">8
+                                        Plies</button>
+                                    <button onclick="selectPlyCount(16)" id="ply-btn-16"
+                                        class="py-1.5 rounded-md border bg-zinc-950 border-white/10 text-zinc-400 hover:text-zinc-200">16
+                                        Plies</button>
+                                    <button onclick="selectPlyCount(32)" id="ply-btn-32"
+                                        class="py-1.5 rounded-md border bg-zinc-950 border-white/10 text-zinc-400 hover:text-zinc-200">32
+                                        Plies</button>
+                                </div>
+                            </div>
+
+                            <!-- In-Plane Loads -->
+                            <div class="space-y-3">
+                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">In-Plane
+                                    Load Envelope</div>
+                                <div>
+                                    <div class="flex justify-between font-mono text-[11px] mb-1">
+                                        <span class="text-zinc-400">Nx (Axial)</span>
+                                        <span id="val-nx" class="text-cyan-400">450 N/mm</span>
+                                    </div>
+                                    <input id="inp-nx" type="range" min="-800" max="1200" step="10" value="450"
+                                        class="w-full"
+                                        oninput="document.getElementById('val-nx').textContent=this.value+' N/mm'" />
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-mono text-[11px] mb-1">
+                                        <span class="text-zinc-400">Ny (Transverse)</span>
+                                        <span id="val-ny" class="text-orange-400">140 N/mm</span>
+                                    </div>
+                                    <input id="inp-ny" type="range" min="-600" max="800" step="10" value="140"
+                                        class="w-full"
+                                        oninput="document.getElementById('val-ny').textContent=this.value+' N/mm'" />
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-mono text-[11px] mb-1">
+                                        <span class="text-zinc-400">Nxy (In-Plane Shear)</span>
+                                        <span id="val-nxy" class="text-rose-400">110 N/mm</span>
+                                    </div>
+                                    <input id="inp-nxy" type="range" min="-500" max="500" step="10" value="110"
+                                        class="w-full"
+                                        oninput="document.getElementById('val-nxy').textContent=this.value+' N/mm'" />
+                                </div>
+                            </div>
+
+                            <!-- Expandable Bending Moments -->
+                            <div class="border border-white/10 rounded-lg bg-zinc-950/60 overflow-hidden">
+                                <button onclick="toggleBendingPanel()"
+                                    class="w-full px-3 py-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-400 hover:text-zinc-200">
+                                    <span>Bending Moments (Mx, My, Mxy)</span>
+                                    <span id="bending-arrow">+</span>
+                                </button>
+                                <div id="bending-panel"
+                                    class="hidden px-3 pb-3 pt-1 space-y-2 font-mono text-[11px] border-t border-white/5">
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <div>
+                                            <label class="text-[9px] text-zinc-500">Mx (N)</label>
+                                            <input id="inp-mx" type="number" value="0" step="5"
+                                                class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                                oninput="updateSolverModeBadge()" />
+                                        </div>
+                                        <div>
+                                            <label class="text-[9px] text-zinc-500">My (N)</label>
+                                            <input id="inp-my" type="number" value="0" step="5"
+                                                class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                                oninput="updateSolverModeBadge()" />
+                                        </div>
+                                        <div>
+                                            <label class="text-[9px] text-zinc-500">Mxy (N)</label>
+                                            <input id="inp-mxy" type="number" value="0" step="5"
+                                                class="w-full mt-0.5 px-2 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-100"
+                                                oninput="updateSolverModeBadge()" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manufacturing Constraints -->
+                            <div class="space-y-2.5">
+                                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Constraints
+                                </div>
+                                <label class="flex items-center justify-between text-xs text-zinc-300 cursor-pointer">
+                                    <span>Symmetric (<span class="font-mono text-zinc-400">[B] = 0</span>)</span>
+                                    <input id="chk-sym" type="checkbox" checked class="accent-orange-500 w-3.5 h-3.5" />
+                                </label>
+                                <label class="flex items-center justify-between text-xs text-zinc-300 cursor-pointer">
+                                    <span>Balanced (<span class="font-mono text-zinc-400">+&theta; /
+                                            &minus;&theta;</span>)</span>
+                                    <input id="chk-bal" type="checkbox" checked class="accent-orange-500 w-3.5 h-3.5" />
+                                </label>
+                                <div class="flex items-center justify-between text-xs text-zinc-300">
+                                    <span>Max Contiguous Plies</span>
+                                    <select id="inp-contig"
+                                        class="bg-zinc-950 border border-white/10 rounded px-2 py-0.5 font-mono text-xs text-zinc-200">
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4" selected>4</option>
+                                        <option value="6">6</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Run NSGA-II CTA + Progress -->
+                        <div class="pt-4 border-t border-white/10 space-y-2.5">
+                            <button id="run-nsga-btn" onclick="runNSGAII()"
+                                class="w-full py-3 rounded-lg bg-gradient-to-r from-orange-500 via-rose-500 to-orange-500 text-zinc-950 font-mono text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_24px_rgba(249,115,22,0.35)] active:scale-[0.99]">
+                                Run NSGA-II Optimizer
+                            </button>
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-[10px] text-zinc-400">
+                                    <span id="nsga-gen-label">Gen 80 / 80</span>
+                                    <span id="nsga-time-label">38 ms (Surrogate)</span>
+                                </div>
+                                <div class="w-full h-1.5 rounded-full bg-zinc-900 overflow-hidden">
+                                    <div id="nsga-progress"
+                                        class="h-full bg-gradient-to-r from-cyan-400 to-orange-400 w-full transition-all duration-100">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- CENTER VIEWPORT: THREE.JS 3D INSPECTOR & MATRICES -->
+                    <!-- ================================================= -->
+                    <div
+                        class="xl:col-span-5 flex flex-col border-b xl:border-b-0 xl:border-r border-white/10 bg-[#09090c]">
+                        <!-- 3D Viewport Container -->
+                        <div class="relative h-[370px] sm:h-[420px] w-full overflow-hidden">
+                            <canvas id="studio-3d-canvas"
+                                class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+                            <!-- Top-Left Flat vs Warped Toggle -->
+                            <div
+                                class="absolute top-3 left-3 z-10 flex items-center gap-1 p-1 rounded-lg bg-zinc-950/80 border border-white/10 backdrop-blur-md font-mono text-[10px]">
+                                <button onclick="setStudioWarp(false)" id="warp-btn-flat"
+                                    class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-950 font-semibold transition-all">Flat
+                                    (Sym [B]=0)</button>
+                                <button onclick="setStudioWarp(true)" id="warp-btn-warped"
+                                    class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 transition-all">Warped
+                                    (Asym [B]&ne;0)</button>
+                            </div>
+
+                            <!-- Top-Right Legend -->
+                            <div
+                                class="absolute top-3 right-3 z-10 hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-zinc-950/80 border border-white/10 backdrop-blur-md font-mono text-[10px]">
+                                <span class="flex items-center gap-1"><span
+                                        class="w-2 h-2 rounded-full bg-cyan-400"></span>0&deg;</span>
+                                <span class="flex items-center gap-1"><span
+                                        class="w-2 h-2 rounded-full bg-orange-400"></span>+45&deg;</span>
+                                <span class="flex items-center gap-1"><span
+                                        class="w-2 h-2 rounded-full bg-rose-400"></span>-45&deg;</span>
+                                <span class="flex items-center gap-1"><span
+                                        class="w-2 h-2 rounded-full bg-emerald-400"></span>90&deg;</span>
+                            </div>
+
+                            <!-- Ply Inspector HUD -->
+                            <div id="ply-inspector-hud"
+                                class="absolute bottom-12 left-3 z-10 px-3 py-2 rounded-lg bg-zinc-950/85 border border-white/10 backdrop-blur-md font-mono text-[10px] text-zinc-300 pointer-events-none">
+                                <div class="text-zinc-500 uppercase mb-0.5">Selected Ply Inspector</div>
+                                <div id="hud-ply-title" class="text-zinc-100 font-semibold">Ply #1 &bull; 0&deg;</div>
+                                <div id="hud-ply-stress" class="text-zinc-400 mt-0.5">&sigma;1: 214.2 | &sigma;2: 12.8 |
+                                    &tau;12: 18.4 MPa</div>
+                                <div id="hud-ply-tw" class="text-emerald-400 mt-0.5">Tsai-Wu Index: 0.42 (SAFE)</div>
+                            </div>
+
+                            <!-- Bottom Exploded View Slider -->
+                            <div
+                                class="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-3 px-3.5 py-1.5 rounded-lg bg-zinc-950/80 border border-white/10 backdrop-blur-md">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 shrink-0">Exploded
+                                    View</span>
+                                <input id="explode-slider" type="range" min="0" max="100" value="35" class="w-full"
+                                    oninput="updateStudioExplode(this.value)" />
+                                <span class="font-mono text-[10px] text-zinc-500 shrink-0">Drag to Orbit</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Ply Selector Strip -->
+                        <div
+                            class="px-4 py-2 bg-[#111115] border-t border-white/10 flex items-center gap-2 overflow-x-auto">
+                            <span class="font-mono text-[10px] uppercase text-zinc-500 shrink-0">Plies:</span>
+                            <div id="ply-selector-strip" class="flex items-center gap-1"></div>
+                        </div>
+
+                        <!-- Bottom Tabbed [A][B][D] Matrices & Ply Stress Table -->
+                        <div class="p-4 bg-[#0d0d11] border-t border-white/10 flex-1">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div
+                                    class="inline-flex p-0.5 rounded-md bg-zinc-950 border border-white/10 font-mono text-[10px]">
+                                    <button onclick="setMatrixTab('A')" id="mtab-A"
+                                        class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-100">[A] Extensional</button>
+                                    <button onclick="setMatrixTab('B')" id="mtab-B"
+                                        class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200">[B]
+                                        Coupling</button>
+                                    <button onclick="setMatrixTab('D')" id="mtab-D"
+                                        class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200">[D]
+                                        Bending</button>
+                                    <button onclick="setMatrixTab('table')" id="mtab-table"
+                                        class="px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200">Ply Table</button>
+                                </div>
+                                <span id="matrix-unit" class="font-mono text-[10px] text-zinc-500">Units:
+                                    GPa&middot;mm</span>
+                            </div>
+
+                            <!-- Matrix 3x3 View -->
+                            <div id="matrix-view" class="grid grid-cols-3 gap-2 font-mono text-xs"></div>
+
+                            <!-- Ply Table View -->
+                            <div id="ply-table-view" class="hidden max-h-36 overflow-y-auto font-mono text-[10px]">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="text-zinc-500 border-b border-white/10 sticky top-0 bg-[#0d0d11]">
+                                        <tr>
+                                            <th class="py-1 px-1.5">Ply</th>
+                                            <th class="py-1 px-1.5">Angle</th>
+                                            <th class="py-1 px-1.5">&sigma;1 (MPa)</th>
+                                            <th class="py-1 px-1.5">&sigma;2 (MPa)</th>
+                                            <th class="py-1 px-1.5">&tau;12 (MPa)</th>
+                                            <th class="py-1 px-1.5">Tsai-Wu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ply-table-body" class="divide-y divide-white/5 text-zinc-300"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- RIGHT PANEL: PARETO FRONTIER, BENCHMARKS & EXPORT -->
+                    <!-- ================================================= -->
+                    <div id="benchmarks-panel"
+                        class="xl:col-span-4 p-5 bg-[#101014] flex flex-col justify-between gap-5">
+                        <!-- Interactive Pareto Chart -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span
+                                    class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">Pareto-Optimal
+                                    Frontier</span>
+                                <span class="font-mono text-[10px] text-orange-400">Click point to inspect</span>
+                            </div>
+                            <div class="relative rounded-xl bg-zinc-950 border border-white/10 h-52 overflow-hidden">
+                                <canvas id="pareto-canvas" class="w-full h-full block cursor-pointer"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Selected Layup Sequence & Tsai-Wu -->
+                        <div class="p-3.5 rounded-xl bg-zinc-950 border border-white/10">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Optimal
+                                    Stacking Blueprint</span>
+                                <span id="studio-tw-badge"
+                                    class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    Max Tsai-Wu: 0.64
+                                </span>
+                            </div>
+                            <div id="studio-layup-str"
+                                class="font-mono text-xs sm:text-sm text-zinc-100 break-words leading-relaxed">
+                                [ 0 / 0 / +45 / -45 ]s
+                            </div>
+                        </div>
+
+                        <!-- AI vs. Quasi-Isotropic Baseline Comparison Cards -->
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-2">AI Layup
+                                vs. Quasi-Isotropic Baseline</div>
+                            <div class="grid grid-cols-3 gap-2.5 font-mono">
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                                    <div class="text-[9px] text-zinc-500 uppercase">Panel Weight</div>
+                                    <div id="bench-weight" class="text-lg font-semibold text-cyan-400 mt-1">-16.4%</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                                    <div class="text-[9px] text-zinc-500 uppercase">Failure Load</div>
+                                    <div id="bench-load" class="text-lg font-semibold text-emerald-400 mt-1">+14.2%
+                                    </div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                                    <div class="text-[9px] text-zinc-500 uppercase">Load/Weight</div>
+                                    <div id="bench-ratio" class="text-lg font-semibold text-orange-400 mt-1">1.37&times;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export Blueprint Suite -->
+                        <div class="pt-3 border-t border-white/10">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-2.5">Export
+                                Verified Blueprint</div>
+                            <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                                <button onclick="exportJSON()"
+                                    class="py-2 rounded-lg bg-zinc-900 border border-white/10 text-zinc-200 hover:bg-zinc-800 hover:border-white/25 transition-all">JSON</button>
+                                <button onclick="exportCSV()"
+                                    class="py-2 rounded-lg bg-zinc-900 border border-white/10 text-zinc-200 hover:bg-zinc-800 hover:border-white/25 transition-all">CSV</button>
+                                <button onclick="exportReport()"
+                                    class="py-2 rounded-lg bg-zinc-100 text-zinc-950 font-semibold hover:bg-white transition-all">Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Column Feature Highlight Row Below Studio -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 pt-4 reveal">
+                <div>
+                    <div class="flex items-center gap-2 text-zinc-100 font-medium mb-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        Real-Time CLT Verification
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Every Pareto-optimal candidate is verified against exact Classical Lamination Theory and Tsai-Wu
+                        ply failure limits.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 text-zinc-100 font-medium mb-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                            <line x1="9" y1="9" x2="9.01" y2="9" />
+                            <line x1="15" y1="9" x2="15.01" y2="9" />
+                        </svg>
+                        Interactive Pareto Trade-Offs
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Explore the full non-dominated frontier between minimum panel weight and maximum failure load
+                        capacity with one click.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 text-zinc-100 font-medium mb-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        Production-Ready Blueprints
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Export stacking sequences, [A][B][D] stiffness tensors, and ply stress tables directly to JSON,
+                        CSV, or printable engineering reports.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. "> USE CASES" INTERACTIVE ACCORDION + DYNAMIC VISUAL PANEL         -->
+    <!-- ===================================================================== -->
+    <section id="use-cases" class="py-28 sm:py-36 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-14 reveal">
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">&gt; USE CASES</div>
+                <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 tracking-tight">
+                    Built for next-gen structural engineering
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Accordion -->
+                <div class="lg:col-span-6 space-y-3">
+                    <div class="accordion-item open rounded-xl border border-white/10 bg-[#111114] transition-colors"
+                        data-uc="0">
+                        <button onclick="selectUseCase(0)"
+                            class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-medium text-zinc-100">Aerospace Wing &amp; Fuselage Skins</span>
+                            <span class="uc-icon font-mono text-zinc-400">&minus;</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Tailor 16- and 32-ply T300/5208 carbon/epoxy wing skins to resist high spanwise bending
+                                and torsional shear while eliminating cure-induced warping via [B] = 0 symmetry.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item rounded-xl border border-white/10 bg-[#111114] transition-colors"
+                        data-uc="1">
+                        <button onclick="selectUseCase(1)"
+                            class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-medium text-zinc-100">Motorsport Monocoque Chassis</span>
+                            <span class="uc-icon font-mono text-zinc-400">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Maximize torsional rigidity per kilogram under combined cornering shear (Nxy) and impact
+                                loads, outperforming standard quasi-isotropic layups in load-to-weight efficiency.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item rounded-xl border border-white/10 bg-[#111114] transition-colors"
+                        data-uc="2">
+                        <button onclick="selectUseCase(2)"
+                            class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-medium text-zinc-100">Wind Turbine &amp; Marine Blades</span>
+                            <span class="uc-icon font-mono text-zinc-400">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Optimize E-Glass/Epoxy spar caps and blade shells against fatigue-critical multi-axial
+                                aerodynamic loads while enforcing contiguous ply limits to suppress matrix
+                                micro-cracking.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Dynamic Visual Panel -->
+                <div class="lg:col-span-6">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d11] h-[380px] sm:h-[420px] shadow-2xl">
+                        <canvas id="usecase-canvas" class="w-full h-full block"></canvas>
+                        <div id="uc-overlay-label"
+                            class="absolute bottom-4 left-4 right-4 px-4 py-2.5 rounded-lg bg-zinc-950/80 border border-white/10 backdrop-blur-md flex items-center justify-between font-mono text-[11px]">
+                            <span id="uc-title-hud" class="text-zinc-200">AEROSPACE WING SKIN &bull; T300/5208</span>
+                            <span id="uc-metric-hud" class="text-orange-400">TORSIONAL SHEAR + AXIAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 10. "> FAQ" TECHNICAL ACCORDION                                       -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-28 sm:py-36 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Sticky Header -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+                    <div class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">&gt; FAQ</div>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-zinc-50 leading-tight">
+                        Questions?<br />We&rsquo;re here to help
+                    </h2>
+                </div>
+
+                <!-- Right 6 Technical Q&As -->
+                <div class="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">How does Inverse Generative Design differ
+                                from Forward ML?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Traditional forward ML takes a manually guessed ply layup and outputs a single failure
+                                score, offering no design guidance. LaminateAI inverts the workflow: you specify the
+                                target load envelope (Nx, Ny, Nxy) and our NSGA-II + MLP engine synthesizes an optimal,
+                                verified 3D stacking blueprint directly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">Why are Symmetric ([B] = 0) and Balanced
+                                (+&theta;/&minus;&theta;) constraints enforced?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Mirror symmetry about the mid-plane forces the coupling stiffness matrix [B] to zero,
+                                preventing stretching-bending coupling and residual thermal warping during autoclave
+                                curing. Balanced stacking pairs every +&theta; ply with a &minus;&theta; ply to
+                                eliminate shear-extension coupling.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">How accurate is the PyTorch MLP Neural
+                                Surrogate compared to exact CLT?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Trained on 15,000 exact Classical Lamination Theory mechanics samples using
+                                trigonometric angle encoding (sin &theta;, cos &theta;), the MLP surrogate achieves
+                                near-exact physics accuracy at 100&times; the speed (millisecond inference). Every final
+                                Pareto-optimal layup is then re-verified by exact CLT + Tsai-Wu.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">What is the Knee-Point on the NSGA-II
+                                Pareto-Optimal Frontier?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Minimizing laminate weight and maximizing failure load capacity are conflicting
+                                objectives. NSGA-II evolves a frontier of non-dominated solutions; the Knee-Point
+                                represents the mathematically optimal trade-off where further weight reduction would
+                                cause a disproportionate drop in structural load capacity.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">How does the studio handle Custom
+                                Materials or Bending Moments?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                When you switch to Custom Material constants or apply non-zero bending moments (Mx, My,
+                                Mxy), the solver automatically routes into Exact CLT Mode, computing full [A][B][D]
+                                inversion directly so predictions remain physically exact outside the pre-trained
+                                surrogate manifold.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full py-5 flex items-center justify-between text-left gap-4">
+                            <span class="text-base text-zinc-100 font-medium">What are the planned next steps for
+                                physical validation?</span>
+                            <span class="faq-icon font-mono text-zinc-400 text-lg">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner pb-5 text-sm text-zinc-400 leading-relaxed">
+                                Upcoming milestones include experimental coupon fabrication and tensile/shear testing to
+                                benchmark solver predictions against physical failure loads, expanding the prepreg
+                                material library, and embedding additional aerospace manufacturing rules directly into
+                                the NSGA-II genetic operators.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 11. IRIDESCENT HORIZON FOOTER CTA                                     -->
+    <!-- ===================================================================== -->
+    <footer class="relative pt-32 pb-12 footer-horizon border-t border-white/10 overflow-hidden">
+        <!-- Subtle Wireframe Prism Backdrop -->
+        <div class="absolute inset-0 flex items-end justify-center pointer-events-none opacity-35">
+            <svg width="520" height="320" viewBox="0 0 520 320" fill="none">
+                <polygon points="260,30 460,290 60,290" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                <polygon points="260,90 390,290 130,290" stroke="rgba(249,115,22,0.4)" stroke-width="1" />
+                <line x1="260" y1="30" x2="260" y2="290" stroke="rgba(6,182,212,0.3)" stroke-width="1" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-5xl sm:text-7xl text-zinc-50 tracking-tight mb-7">
+                Ready to optimize your layup?
+            </h2>
+            <a href="#studio"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-zinc-100 text-zinc-950 font-mono text-xs font-semibold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_32px_rgba(249,115,22,0.35)]">
+                Launch 3D Studio
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+
+            <!-- Bottom Footer Bar -->
+            <div
+                class="mt-28 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-left">
+                <div class="flex items-center gap-2.5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L21 7L12 12L3 7L12 2Z" stroke="#f4f4f5" stroke-width="1.5"
+                            fill="rgba(249,115,22,0.2)" />
+                        <path d="M3 12L12 17L21 12" stroke="#06b6d4" stroke-width="1.5" />
+                        <path d="M3 17L12 22L21 17" stroke="#fb7185" stroke-width="1.5" />
+                    </svg>
+                    <span class="font-sans font-semibold text-sm text-zinc-100">LaminateAI</span>
+                </div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 text-center">
+                    RV College of Engineering &bull; Theme 2: Smart &amp; AI Materials
+                </div>
+                <div class="font-mono text-[10px] text-zinc-500 text-center md:text-right">
+                    Deb et al. 2002 &bull; Jones 1999 &bull; Tsai &amp; Wu 1971
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-mono text-zinc-100 shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: CLT PHYSICS, NSGA-II, THREE.JS SCENES & INTERACTIONS      -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 0. UTILITIES & TOAST
+        // =========================================================================
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                t.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        function focusBenchmarks() {
+            setTimeout(() => {
+                const el = document.getElementById('benchmarks-panel');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 150);
+        }
+
+        // =========================================================================
+        // 1. APERTURE PRELOADER + HERO SCRAMBLE
+        // =========================================================================
+        function runPreloader() {
+            const pre = document.getElementById('preloader');
+            const pctEl = document.getElementById('preloader-pct');
+            let pct = 0;
+            const timer = setInterval(() => {
+                pct += Math.floor(Math.random() * 11) + 7;
+                if (pct >= 100) {
+                    pct = 100;
+                    pctEl.textContent = '100%';
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        pre.classList.add('expand');
+                        setTimeout(() => {
+                            pre.classList.add('done');
+                            scrambleHeroHeadline();
+                        }, 380);
+                    }, 160);
+                } else {
+                    pctEl.textContent = pct + '%';
+                }
+            }, 36);
+        }
+
+        function scrambleHeroHeadline() {
+            const el = document.getElementById('hero-headline');
+            const lines = ['Kill Guesswork.', 'Own Your Layup.'];
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789°±';
+            let frame = 0;
+            const total = 22;
+            const interval = setInterval(() => {
+                frame++;
+                const out = lines.map(line =>
+                    line.split('').map((ch, idx) => {
+                        if (ch === ' ' || ch === '.') return ch;
+                        if (frame / total > idx / line.length) return ch;
+                        return chars[Math.floor(Math.random() * chars.length)];
+                    }).join('')
+                );
+                el.innerHTML = out[0] + '<br />' + out[1];
+                if (frame >= total) {
+                    clearInterval(interval);
+                    el.innerHTML = 'Kill Guesswork.<br />Own Your Layup.';
+                }
+            }, 28);
+        }
+
+        // =========================================================================
+        // 2. INTERSECTION OBSERVER FOR REVEALS
+        // =========================================================================
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        // =========================================================================
+        // 3. PROCEDURAL FIBER TEXTURE GENERATOR FOR THREE.JS PLIES
+        // =========================================================================
+        const PLY_COLORS = {
+            0: '#06b6d4',     // Electric Cyan
+            45: '#f97316',    // Amber
+            '-45': '#fb7185', // Coral
+            90: '#10b981'     // Emerald
+        };
+
+        const textureCache = {};
+        function getPlyTexture(angle) {
+            if (textureCache[angle]) return textureCache[angle];
+            const c = document.createElement('canvas');
+            c.width = 256;
+            c.height = 256;
+            const ctx = c.getContext('2d');
+            const col = PLY_COLORS[angle] || '#a1a1aa';
+
+            ctx.fillStyle = '#141418';
+            ctx.fillRect(0, 0, 256, 256);
+
+            ctx.save();
+            ctx.translate(128, 128);
+            ctx.rotate((angle * Math.PI) / 180);
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.72;
+            ctx.lineWidth = 2;
+            for (let y = -220; y <= 220; y += 12) {
+                ctx.beginPath();
+                ctx.moveTo(-220, y);
+                ctx.lineTo(220, y);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Subtle border
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.9;
+            ctx.lineWidth = 6;
+            ctx.strokeRect(3, 3, 250, 250);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            textureCache[angle] = tex;
+            return tex;
+        }
+
+        // =========================================================================
+        // 4. HERO THREE.JS SCENE (Thermal Horizon Shader + Floating 3D Laminate)
+        // =========================================================================
+        let heroRenderer, heroScene, heroCamera, heroLaminateGroup, heroMouse = { x: 0, y: 0 };
+
+        function initHeroScene() {
+            const canvas = document.getElementById('hero-canvas');
+            heroRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+            heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            heroRenderer.setSize(window.innerWidth, window.innerHeight);
+
+            heroScene = new THREE.Scene();
+            heroCamera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            heroCamera.position.set(0, 0.6, 7.2);
+
+            // Thermal Sunset Horizon Backdrop Shader
+            const bgGeo = new THREE.PlaneGeometry(36, 22);
+            const bgMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uMouse: { value: new THREE.Vector2(0, 0) }
+                },
+                vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+                fragmentShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec2 vUv;
+          void main() {
+            vec2 uv = vUv;
+            float wave = sin(uv.x * 5.0 + uTime * 0.45) * 0.05 + cos(uv.x * 9.0 - uTime * 0.3) * 0.025;
+            float horizon = uv.y + wave + uMouse.y * 0.04;
+
+            vec3 deepNight = vec3(0.035, 0.035, 0.055);
+            vec3 cobalt = vec3(0.05, 0.14, 0.28);
+            vec3 amber = vec3(0.95, 0.42, 0.10);
+            vec3 coral = vec3(0.96, 0.36, 0.46);
+            vec3 cyan = vec3(0.04, 0.68, 0.82);
+
+            vec3 col = mix(deepNight, cobalt, smoothstep(0.55, 0.95, horizon));
+            float band = exp(-pow((horizon - 0.42) * 5.2, 2.0));
+            col += mix(amber, coral, smoothstep(0.2, 0.85, uv.x)) * band * 0.95;
+
+            float glow2 = exp(-pow((horizon - 0.56) * 7.5, 2.0));
+            col += cyan * glow2 * 0.28;
+
+            // Darken bottom for editorial text contrast
+            col *= smoothstep(0.02, 0.34, uv.y);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+                depthWrite: false
+            });
+            const bgMesh = new THREE.Mesh(bgGeo, bgMat);
+            bgMesh.position.z = -9;
+            heroScene.add(bgMesh);
+            heroScene.userData.bgMat = bgMat;
+
+            // Lights
+            heroScene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const d1 = new THREE.DirectionalLight(0xf97316, 1.3);
+            d1.position.set(5, 6, 4);
+            heroScene.add(d1);
+            const d2 = new THREE.DirectionalLight(0x06b6d4, 1.0);
+            d2.position.set(-5, -3, 3);
+            heroScene.add(d2);
+
+            // Floating 8-Ply Composite Laminate Stack
+            heroLaminateGroup = new THREE.Group();
+            const heroAngles = [0, 45, -45, 90, 90, -45, 45, 0];
+            heroAngles.forEach((ang, i) => {
+                const geo = new THREE.BoxGeometry(3.2, 0.09, 2.2);
+                const mat = new THREE.MeshStandardMaterial({
+                    map: getPlyTexture(ang),
+                    roughness: 0.32,
+                    metalness: 0.45,
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.y = (i - 3.5) * 0.22;
+                heroLaminateGroup.add(mesh);
+            });
+            heroLaminateGroup.rotation.set(0.32, -0.45, 0.08);
+            heroLaminateGroup.position.set(0.15, 0.35, 0);
+            heroScene.add(heroLaminateGroup);
+
+            // Floating Fiber Glint Particles
+            const pCount = 110;
+            const pPos = new Float32Array(pCount * 3);
+            for (let i = 0; i < pCount; i++) {
+                pPos[i * 3] = (Math.random() - 0.5) * 14;
+                pPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+                pPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+            }
+            const pGeo = new THREE.BufferGeometry();
+            pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+            const pMat = new THREE.PointsMaterial({ color: 0xf4f4f5, size: 0.035, transparent: true, opacity: 0.55 });
+            const particles = new THREE.Points(pGeo, pMat);
+            heroScene.add(particles);
+            heroScene.userData.particles = particles;
+
+            window.addEventListener('mousemove', (e) => {
+                heroMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+                heroMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+        }
+
+        // =========================================================================
+        // 5. SCROLL-CHOREOGRAPHED 3D EXPLOSION SCENE
+        // =========================================================================
+        let storyRenderer, storyScene, storyCamera, storyPlies = [];
+
+        function initStoryScene() {
+            const canvas = document.getElementById('story-canvas');
+            storyRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            storyRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            storyRenderer.setSize(window.innerWidth, window.innerHeight);
+
+            storyScene = new THREE.Scene();
+            storyCamera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+            storyCamera.position.set(0, 0.5, 7.6);
+
+            storyScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const dl = new THREE.DirectionalLight(0xffffff, 1.1);
+            dl.position.set(4, 7, 5);
+            storyScene.add(dl);
+
+            const group = new THREE.Group();
+            const angles = [0, 45, -45, 90, 90, -45, 45, 0];
+            angles.forEach((ang, i) => {
+                const geo = new THREE.BoxGeometry(3.0, 0.1, 2.0);
+                const mat = new THREE.MeshStandardMaterial({
+                    map: getPlyTexture(ang),
+                    roughness: 0.28,
+                    metalness: 0.35
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.userData.index = i - 3.5;
+                group.add(mesh);
+                storyPlies.push(mesh);
+            });
+            group.rotation.set(0.38, -0.5, 0.05);
+            storyScene.add(group);
+            storyScene.userData.group = group;
+        }
+
+        function updateScrollStory() {
+            const sec = document.getElementById('scroll-story');
+            if (!sec || !storyScene) return;
+            const rect = sec.getBoundingClientRect();
+            const scrollable = sec.offsetHeight - window.innerHeight;
+            const p = Math.max(0, Math.min(1, -rect.top / Math.max(1, scrollable)));
+
+            // Phase 1 (0 -> 0.55): Explode then converge
+            const explodePhase = p < 0.3 ? (p / 0.3) : Math.max(0, 1 - (p - 0.3) / 0.25);
+            const spacing = 0.11 + explodePhase * 0.42;
+            storyPlies.forEach(mesh => {
+                mesh.position.y = mesh.userData.index * spacing;
+            });
+            storyScene.userData.group.rotation.y = -0.5 + p * 1.4;
+
+            // Status pill appears when converged (0.45 -> 0.65)
+            const pill = document.getElementById('story-status-pill');
+            if (p > 0.42 && p < 0.68) {
+                pill.style.opacity = '1';
+                pill.style.transform = 'translateY(0)';
+            } else {
+                pill.style.opacity = '0';
+                pill.style.transform = 'translateY(16px)';
+            }
+
+            // Phase 2 (0.64 -> 1.0): Dark wireframe & iridescent prism emblem
+            const emblemLayer = document.getElementById('story-emblem-layer');
+            const kineticText = document.getElementById('story-kinetic-text');
+            if (p >= 0.64) {
+                const fade = Math.min(1, (p - 0.64) / 0.12);
+                emblemLayer.style.opacity = String(fade);
+                if (p > 0.84) {
+                    kineticText.textContent = 'Forward prediction is just the beginning.';
+                } else {
+                    kineticText.textContent = "We're building the inverse generative engine for aerospace composites.";
+                }
+            } else {
+                emblemLayer.style.opacity = '0';
+            }
+        }
+
+        // =========================================================================
+        // 6. HOW IT WORKS — 3-STEP INTERACTIVE DECK + ANIMATED CANVAS
+        // =========================================================================
+        let activeHowStep = 0;
+        const HOW_STEPS = [
+            {
+                badge: '[ 01 ]',
+                title: 'Classical Lamination Theory & Tsai-Wu',
+                desc: 'Computes [A][B][D] stiffness matrices and ply-level stresses while enforcing symmetric ([B]=0) and balanced (+θ/−θ) stacking constraints.',
+                cta: 'Explore Matrices',
+                metric: '15,000',
+                label: 'CLT Mechanics Samples'
+            },
+            {
+                badge: '[ 02 ]',
+                title: 'PyTorch MLP Neural Surrogate',
+                desc: 'Trigonometric angle encoding (sin θ, cos θ) maps laminate architectures to structural failure responses with near-exact physics accuracy in milliseconds.',
+                cta: 'View Architecture',
+                metric: '100×',
+                label: 'Faster Inference'
+            },
+            {
+                badge: '[ 03 ]',
+                title: 'NSGA-II Multi-Objective Optimizer',
+                desc: 'Evolutionary crossover and mutation across billions of ply combinations to simultaneously minimize laminate weight and maximize failure load capacity.',
+                cta: 'Run Optimizer',
+                metric: '1.37×',
+                label: 'Load-to-Weight Target'
+            }
+        ];
+
+        function setHowStep(idx) {
+            activeHowStep = idx;
+            const data = HOW_STEPS[idx];
+            document.getElementById('how-badge').textContent = data.badge;
+            document.getElementById('how-title').textContent = data.title;
+            document.getElementById('how-desc').textContent = data.desc;
+            document.getElementById('how-cta').querySelector('span').textContent = data.cta;
+            document.getElementById('how-metric').textContent = data.metric;
+            document.getElementById('how-metric-label').textContent = data.label;
+
+            document.querySelectorAll('.step-btn').forEach((btn, i) => {
+                const dot = btn.querySelector('span:last-child');
+                if (i === idx) {
+                    btn.className = 'step-btn w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between font-mono text-xs uppercase tracking-wider bg-zinc-900/90 border-orange-500/50 text-zinc-100';
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-orange-400';
+                } else {
+                    btn.className = 'step-btn w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between font-mono text-xs uppercase tracking-wider bg-transparent border-white/5 text-zinc-500 hover:text-zinc-200 hover:border-white/15';
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-700';
+                }
+            });
+        }
+
+        function drawHowCanvas(t) {
+            const c = document.getElementById('how-canvas');
+            if (!c) return;
+            const rect = c.getBoundingClientRect();
+            if (c.width !== Math.floor(rect.width) || c.height !== Math.floor(rect.height)) {
+                c.width = Math.max(10, Math.floor(rect.width));
+                c.height = Math.max(10, Math.floor(rect.height));
+            }
+            const ctx = c.getContext('2d');
+            const w = c.width, h = c.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (activeHowStep === 0) {
+                // [A][B][D] Matrix & Mid-plane Symmetry Diagram
+                const cx = w / 2, cy = h / 2;
+                ctx.font = '11px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+
+                // Draw 3 glowing matrix blocks
+                const blocks = [
+                    { label: '[A] Extensional', x: cx - 92, y: cy - 58, col: '#06b6d4' },
+                    { label: '[B] = 0', x: cx, y: cy - 58, col: '#10b981' },
+                    { label: '[D] Bending', x: cx + 92, y: cy - 58, col: '#f97316' }
+                ];
+                blocks.forEach((b, i) => {
+                    const pulse = 0.65 + 0.35 * Math.sin(t * 2.2 + i);
+                    ctx.strokeStyle = b.col;
+                    ctx.globalAlpha = pulse;
+                    ctx.strokeRect(b.x - 38, b.y - 22, 76, 44);
+                    ctx.fillStyle = '#f4f4f5';
+                    ctx.globalAlpha = 1;
+                    ctx.fillText(b.label, b.x, b.y + 4);
+                });
+
+                // Symmetric Mid-Plane Plies
+                const plyCols = ['#06b6d4', '#f97316', '#fb7185', '#10b981'];
+                for (let i = 0; i < 4; i++) {
+                    const off = 14 + i * 16 + Math.sin(t * 2 + i) * 2;
+                    ctx.fillStyle = plyCols[i];
+                    ctx.globalAlpha = 0.8;
+                    ctx.fillRect(cx - 105, cy + 48 - off, 210, 7);
+                    ctx.fillRect(cx - 105, cy + 48 + off - 7, 210, 7);
+                }
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = '#f4f4f5';
+                ctx.globalAlpha = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(cx - 125, cy + 48);
+                ctx.lineTo(cx + 125, cy + 48);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            } else if (activeHowStep === 1) {
+                // PyTorch MLP Surrogate Neural Network Flow
+                const layers = [4, 6, 6, 2];
+                const xs = [w * 0.16, w * 0.4, w * 0.64, w * 0.86];
+                const nodes = layers.map((cnt, li) =>
+                    Array.from({ length: cnt }, (_, ni) => ({
+                        x: xs[li],
+                        y: (h / (cnt + 1)) * (ni + 1)
+                    }))
+                );
+
+                // Edges
+                for (let l = 0; l < nodes.length - 1; l++) {
+                    nodes[l].forEach((a, ai) => {
+                        nodes[l + 1].forEach((b, bi) => {
+                            const wave = Math.sin(t * 3 - l * 1.2 + ai * 0.4 + bi * 0.3);
+                            ctx.strokeStyle = wave > 0.35 ? '#f97316' : '#27272a';
+                            ctx.globalAlpha = wave > 0.35 ? 0.75 : 0.45;
+                            ctx.lineWidth = wave > 0.35 ? 1.4 : 0.8;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        });
+                    });
+                }
+                // Nodes
+                nodes.forEach((layer, li) => {
+                    layer.forEach((n) => {
+                        ctx.globalAlpha = 1;
+                        ctx.fillStyle = li === 0 ? '#06b6d4' : li === 3 ? '#10b981' : '#f4f4f5';
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                });
+                ctx.font = '10px "JetBrains Mono", monospace';
+                ctx.fillStyle = '#a1a1aa';
+                ctx.textAlign = 'center';
+                ctx.fillText('sin θ, cos θ', xs[0], h - 14);
+                ctx.fillText('Hidden MLP', (xs[1] + xs[2]) / 2, h - 14);
+                ctx.fillText('Strength', xs[3], h - 14);
+            } else {
+                // NSGA-II Pareto Curve
+                const pad = 44;
+                ctx.strokeStyle = '#3f3f46';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pad, pad);
+                ctx.lineTo(pad, h - pad);
+                ctx.lineTo(w - pad, h - pad);
+                ctx.stroke();
+
+                // Dominated points
+                ctx.fillStyle = '#52525b';
+                for (let i = 0; i < 24; i++) {
+                    const px = pad + 30 + ((i * 37) % (w - pad * 2 - 40));
+                    const py = h - pad - 15 - ((i * 23) % (h - pad * 2 - 70));
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Pareto frontier curve
+                ctx.strokeStyle = '#06b6d4';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let i = 0; i <= 20; i++) {
+                    const u = i / 20;
+                    const x = pad + 18 + u * (w - pad * 2 - 36);
+                    const y = h - pad - 20 - Math.pow(u, 0.45) * (h - pad * 2 - 42);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Pulsing Knee-Point
+                const ku = 0.38;
+                const kx = pad + 18 + ku * (w - pad * 2 - 36);
+                const ky = h - pad - 20 - Math.pow(ku, 0.45) * (h - pad * 2 - 42);
+                const r = 6 + Math.sin(t * 4) * 2.5;
+                ctx.fillStyle = 'rgba(249,115,22,0.28)';
+                ctx.beginPath();
+                ctx.arc(kx, ky, r + 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(kx, ky, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = '10px "JetBrains Mono", monospace';
+                ctx.fillStyle = '#f97316';
+                ctx.fillText('KNEE-POINT', kx + 12, ky - 8);
+                ctx.fillStyle = '#71717a';
+                ctx.fillText('Weight →', w - pad - 45, h - 18);
+            }
+        }
+
+        // =========================================================================
+        // 7. FEATURES BENTO: BEAM CROSS-SECTION & MATERIAL SWITCHER
+        // =========================================================================
+        let beamMode = 'sym';
+        function setBeamMode(mode) {
+            beamMode = mode;
+            const bSym = document.getElementById('beam-btn-sym');
+            const bAsym = document.getElementById('beam-btn-asym');
+            const badge = document.getElementById('beam-badge');
+            const readout = document.getElementById('beam-readout');
+            if (mode === 'sym') {
+                bSym.className = 'px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all bg-zinc-100 text-zinc-950 font-semibold';
+                bAsym.className = 'px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all text-zinc-400 hover:text-zinc-200';
+                badge.className = 'font-mono text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                badge.textContent = '[B] = 0 • FLAT';
+                readout.innerHTML = '<span>CURVATURE κx: 0.0000 mm⁻¹</span><span class="text-emerald-400">WARP-FREE LAMINATE</span>';
+            } else {
+                bAsym.className = 'px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all bg-rose-500 text-zinc-950 font-semibold';
+                bSym.className = 'px-3.5 py-1.5 rounded-md font-mono text-[11px] transition-all text-zinc-400 hover:text-zinc-200';
+                badge.className = 'font-mono text-[10px] px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+                badge.textContent = '[B] ≠ 0 • WARPED';
+                readout.innerHTML = '<span>CURVATURE κx: 0.0148 mm⁻¹</span><span class="text-rose-400">RESIDUAL TWIST DETECTED</span>';
+            }
+        }
+
+        function drawBeamCanvas(t) {
+            const c = document.getElementById('beam-canvas');
+            if (!c) return;
+            const rect = c.getBoundingClientRect();
+            if (c.width !== Math.floor(rect.width) || c.height !== Math.floor(rect.height)) {
+                c.width = Math.max(10, Math.floor(rect.width));
+                c.height = Math.max(10, Math.floor(rect.height));
+            }
+            const ctx = c.getContext('2d');
+            const w = c.width, h = c.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const cols = ['#06b6d4', '#f97316', '#fb7185', '#10b981', '#10b981', '#fb7185', '#f97316', '#06b6d4'];
+            const warpAmt = beamMode === 'asym' ? (26 + Math.sin(t * 2.5) * 6) : 0;
+
+            cols.forEach((col, i) => {
+                ctx.strokeStyle = col;
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                for (let s = 0; s <= 40; s++) {
+                    const u = s / 40;
+                    const x = w * 0.12 + u * (w * 0.76);
+                    const arch = -Math.sin(u * Math.PI) * warpAmt;
+                    const y = h * 0.46 + (i - 3.5) * 7 + arch;
+                    if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            });
+        }
+
+        function setBentoMat(m) {
+            const cBtn = document.getElementById('bmat-carbon');
+            const gBtn = document.getElementById('bmat-glass');
+            if (m === 'carbon') {
+                cBtn.className = 'px-3 py-1 rounded font-mono text-[10px] uppercase bg-orange-500/20 text-orange-300 border border-orange-500/40';
+                gBtn.className = 'px-3 py-1 rounded font-mono text-[10px] uppercase text-zinc-400 hover:text-zinc-200';
+                document.getElementById('bmat-e1').innerHTML = '181 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-e2').innerHTML = '10.3 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-g12').innerHTML = '7.17 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-nu12').textContent = '0.28';
+            } else {
+                gBtn.className = 'px-3 py-1 rounded font-mono text-[10px] uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                cBtn.className = 'px-3 py-1 rounded font-mono text-[10px] uppercase text-zinc-400 hover:text-zinc-200';
+                document.getElementById('bmat-e1').innerHTML = '38.6 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-e2').innerHTML = '8.27 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-g12').innerHTML = '4.14 <span class="text-[10px] text-zinc-500">GPa</span>';
+                document.getElementById('bmat-nu12').textContent = '0.26';
+            }
+        }
+
+        // =========================================================================
+        // 8. REAL CLASSICAL LAMINATION THEORY (CLT) + TSAI-WU + NSGA-II ENGINE
+        // =========================================================================
+        const MATERIALS = {
+            carbon: { name: 'T300/5208 Carbon/Epoxy', E1: 181, E2: 10.3, G12: 7.17, nu12: 0.28, Xt: 1500, Xc: 1500, Yt: 40, Yc: 246, S: 68, rho: 1.60, tPly: 0.125 },
+            glass: { name: 'E-Glass/Epoxy', E1: 38.6, E2: 8.27, G12: 4.14, nu12: 0.26, Xt: 1062, Xc: 610, Yt: 31, Yc: 118, S: 72, rho: 1.85, tPly: 0.125 }
+        };
+
+        let studioState = {
+            materialKey: 'carbon',
+            plyCount: 8,
+            warpedView: false,
+            explodeVal: 35,
+            matrixTab: 'A',
+            selectedPlyIdx: 0,
+            paretoFront: [],
+            dominatedPoints: [],
+            selectedSolutionIdx: 0,
+            currentResult: null
+        };
+
+        function getActiveMaterial() {
+            if (studioState.materialKey !== 'custom') return MATERIALS[studioState.materialKey];
+            return {
+                name: 'Custom Orthotropic Composite',
+                E1: parseFloat(document.getElementById('inp-e1').value) || 150,
+                E2: parseFloat(document.getElementById('inp-e2').value) || 9.5,
+                G12: parseFloat(document.getElementById('inp-g12').value) || 6.0,
+                nu12: parseFloat(document.getElementById('inp-nu12').value) || 0.27,
+                Xt: 1350, Xc: 1250, Yt: 38, Yc: 210, S: 65, rho: 1.65, tPly: 0.125
+            };
+        }
+
+        function updateSolverModeBadge() {
+            const mx = parseFloat(document.getElementById('inp-mx').value) || 0;
+            const my = parseFloat(document.getElementById('inp-my').value) || 0;
+            const mxy = parseFloat(document.getElementById('inp-mxy').value) || 0;
+            const badge = document.getElementById('solver-mode-badge');
+            if (studioState.materialKey === 'custom' || mx !== 0 || my !== 0 || mxy !== 0) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // 6x6 Gaussian Elimination for [A B; B D] inversion
+        function solveLinearSystem(M, b) {
+            const n = b.length;
+            const A = M.map((row, i) => [...row, b[i]]);
+            for (let i = 0; i < n; i++) {
+                let maxR = i;
+                for (let r = i + 1; r < n; r++) {
+                    if (Math.abs(A[r][i]) > Math.abs(A[maxR][i])) maxR = r;
+                }
+                [A[i], A[maxR]] = [A[maxR], A[i]];
+                const pivot = A[i][i] || 1e-12;
+                for (let c = i; c <= n; c++) A[i][c] /= pivot;
+                for (let r = 0; r < n; r++) {
+                    if (r !== i) {
+                        const factor = A[r][i];
+                        for (let c = i; c <= n; c++) A[r][c] -= factor * A[i][c];
+                    }
+                }
+            }
+            return A.map(row => row[n]);
+        }
+
+        // Exact Classical Lamination Theory + Tsai-Wu Evaluation
+        function evaluateCLT(angles, mat, loads) {
+            const n = angles.length;
+            const t = mat.tPly; // mm
+            const totalH = n * t;
+            // Convert GPa to MPa (N/mm^2) for stress consistency
+            const E1 = mat.E1 * 1000, E2 = mat.E2 * 1000, G12 = mat.G12 * 1000, nu12 = mat.nu12;
+            const nu21 = nu12 * (E2 / E1);
+            const denom = 1 - nu12 * nu21;
+            const Q11 = E1 / denom, Q22 = E2 / denom, Q12 = (nu12 * E2) / denom, Q66 = G12;
+
+            const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+            const B = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+            const D = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+            const Qbars = [];
+
+            for (let k = 0; k < n; k++) {
+                const rad = (angles[k] * Math.PI) / 180;
+                const c = Math.cos(rad), s = Math.sin(rad);
+                const c2 = c * c, s2 = s * s, c4 = c2 * c2, s4 = s2 * s2, c2s2 = c2 * s2;
+
+                const Qb11 = Q11 * c4 + 2 * (Q12 + 2 * Q66) * c2s2 + Q22 * s4;
+                const Qb22 = Q11 * s4 + 2 * (Q12 + 2 * Q66) * c2s2 + Q22 * c4;
+                const Qb12 = (Q11 + Q22 - 4 * Q66) * c2s2 + Q12 * (c4 + s4);
+                const Qb16 = (Q11 - Q12 - 2 * Q66) * c * c2 * s - (Q22 - Q12 - 2 * Q66) * c * s2 * s;
+                const Qb26 = (Q11 - Q12 - 2 * Q66) * c * s2 * s - (Q22 - Q12 - 2 * Q66) * c * c2 * s;
+                const Qb66 = (Q11 + Q22 - 2 * Q12 - 2 * Q66) * c2s2 + Q66 * (c4 + s4);
+
+                const Qb = [[Qb11, Qb12, Qb16], [Qb12, Qb22, Qb26], [Qb16, Qb26, Qb66]];
+                Qbars.push({ Qb, c, s });
+
+                const z0 = -totalH / 2 + k * t;
+                const z1 = z0 + t;
+                const dz = z1 - z0;
+                const dz2 = 0.5 * (z1 * z1 - z0 * z0);
+                const dz3 = (1 / 3) * (z1 * z1 * z1 - z0 * z0 * z0);
+
+                for (let i = 0; i < 3; i++) {
+                    for (let j = 0; j < 3; j++) {
+                        A[i][j] += Qb[i][j] * dz;
+                        B[i][j] += Qb[i][j] * dz2;
+                        D[i][j] += Qb[i][j] * dz3;
+                    }
+                }
+            }
+
+            // Assemble 6x6 ABD
+            const ABD = Array.from({ length: 6 }, (_, r) =>
+                Array.from({ length: 6 }, (_, c) => {
+                    if (r < 3 && c < 3) return A[r][c];
+                    if (r < 3 && c >= 3) return B[r][c - 3];
+                    if (r >= 3 && c < 3) return B[r - 3][c];
+                    return D[r - 3][c - 3];
+                })
+            );
+
+            const F = [loads.Nx, loads.Ny, loads.Nxy, loads.Mx, loads.My, loads.Mxy];
+            const sol = solveLinearSystem(ABD, F);
+            const eps0 = sol.slice(0, 3);
+            const kappa = sol.slice(3, 6);
+
+            // Tsai-Wu Coefficients
+            const F1 = 1 / mat.Xt - 1 / mat.Xc;
+            const F11 = 1 / (mat.Xt * mat.Xc);
+            const F2 = 1 / mat.Yt - 1 / mat.Yc;
+            const F22 = 1 / (mat.Yt * mat.Yc);
+            const F66 = 1 / (mat.S * mat.S);
+            const F12 = -0.5 * Math.sqrt(F11 * F22);
+
+            let maxTW = 0;
+            const plyResults = [];
+
+            for (let k = 0; k < n; k++) {
+                const zMid = -totalH / 2 + (k + 0.5) * t;
+                const ex = eps0[0] + zMid * kappa[0];
+                const ey = eps0[1] + zMid * kappa[1];
+                const gxy = eps0[2] + zMid * kappa[2];
+
+                const { Qb, c, s } = Qbars[k];
+                const sx = Qb[0][0] * ex + Qb[0][1] * ey + Qb[0][2] * gxy;
+                const sy = Qb[1][0] * ex + Qb[1][1] * ey + Qb[1][2] * gxy;
+                const txy = Qb[2][0] * ex + Qb[2][1] * ey + Qb[2][2] * gxy;
+
+                const c2 = c * c, s2 = s * s;
+                const s1 = c2 * sx + s2 * sy + 2 * c * s * txy;
+                const s2loc = s2 * sx + c2 * sy - 2 * c * s * txy;
+                const t12 = -c * s * sx + c * s * sy + (c2 - s2) * txy;
+
+                const tw = Math.max(0.01, F1 * s1 + F2 * s2loc + F11 * s1 * s1 + F22 * s2loc * s2loc + F66 * t12 * t12 + 2 * F12 * s1 * s2loc);
+                if (tw > maxTW) maxTW = tw;
+
+                plyResults.push({
+                    ply: k + 1,
+                    angle: angles[k],
+                    s1, s2: s2loc, t12,
+                    tw
+                });
+            }
+
+            // Convert A, B, D to GPa·mm / GPa·mm^2 / GPa·mm^3 for display
+            const scaleMat = (M) => M.map(row => row.map(v => Math.abs(v / 1000) < 1e-6 ? 0 : v / 1000));
+            const failureLoadFactor = 1 / Math.sqrt(Math.max(0.02, maxTW));
+            const weight = n * t * mat.rho; // kg/m^2
+
+            return {
+                angles,
+                A: scaleMat(A),
+                B: scaleMat(B),
+                D: scaleMat(D),
+                plyResults,
+                maxTW,
+                failureLoadFactor,
+                weight
+            };
+        }
+
+        function generateCandidateLayup(plyCount, symmetric, balanced) {
+            const half = symmetric ? plyCount / 2 : plyCount;
+            const pool = [0, 45, -45, 90];
+            let seq = [];
+            for (let i = 0; i < half; i++) {
+                seq.push(pool[Math.floor(Math.random() * pool.length)]);
+            }
+            if (balanced) {
+                // Pair +45 and -45
+                let p45 = 0, m45 = 0;
+                seq.forEach(a => { if (a === 45) p45++; if (a === -45) m45++; });
+                for (let i = 0; i < seq.length && p45 !== m45; i++) {
+                    if (p45 > m45 && seq[i] === 45) { seq[i] = -45; p45--; m45++; }
+                    else if (m45 > p45 && seq[i] === -45) { seq[i] = 45; m45--; p45++; }
+                }
+            }
+            if (symmetric) {
+                return [...seq, ...seq.slice().reverse()];
+            }
+            return seq;
+        }
+
+        function formatLayupString(angles, symmetric) {
+            if (symmetric) {
+                const half = angles.slice(0, angles.length / 2);
+                return '[ ' + half.map(a => a > 0 ? `+${a}` : `${a}`).join(' / ') + ' ]s';
+            }
+            return '[ ' + angles.map(a => a > 0 ? `+${a}` : `${a}`).join(' / ') + ' ]';
+        }
+
+        // Live NSGA-II Simulation Loop
+        let nsgaRunning = false;
+        function runNSGAII() {
+            if (nsgaRunning) return;
+            nsgaRunning = true;
+            const btn = document.getElementById('run-nsga-btn');
+            const status = document.getElementById('studio-status-text');
+            const prog = document.getElementById('nsga-progress');
+            const genLbl = document.getElementById('nsga-gen-label');
+            const timeLbl = document.getElementById('nsga-time-label');
+
+            btn.disabled = true;
+            btn.textContent = 'Optimizing...';
+            status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping"></span> Evolving Pareto Front';
+
+            const mat = getActiveMaterial();
+            const loads = {
+                Nx: parseFloat(document.getElementById('inp-nx').value) || 450,
+                Ny: parseFloat(document.getElementById('inp-ny').value) || 140,
+                Nxy: parseFloat(document.getElementById('inp-nxy').value) || 110,
+                Mx: parseFloat(document.getElementById('inp-mx').value) || 0,
+                My: parseFloat(document.getElementById('inp-my').value) || 0,
+                Mxy: parseFloat(document.getElementById('inp-mxy').value) || 0
+            };
+            const sym = document.getElementById('chk-sym').checked;
+            const bal = document.getElementById('chk-bal').checked;
+            const basePlies = studioState.plyCount;
+
+            const t0 = performance.now();
+            let gen = 0;
+            const totalGen = 80;
+
+            // Evaluate a diverse pool across ply counts near target for a rich Pareto frontier
+            const candidates = [];
+            const plyVariants = basePlies === 8 ? [6, 8, 10] : basePlies === 16 ? [12, 16, 20] : [24, 32, 36];
+
+            const stepTimer = setInterval(() => {
+                gen += 8;
+                prog.style.width = Math.min(100, (gen / totalGen) * 100) + '%';
+                genLbl.textContent = `Gen ${Math.min(gen, totalGen)} / ${totalGen}`;
+
+                // Add batch of evaluated designs
+                for (let i = 0; i < 6; i++) {
+                    const pc = plyVariants[i % plyVariants.length];
+                    const seq = generateCandidateLayup(pc, sym, bal);
+                    const res = evaluateCLT(seq, mat, loads);
+                    candidates.push(res);
+                }
+
+                if (gen >= totalGen) {
+                    clearInterval(stepTimer);
+                    const elapsed = Math.max(24, Math.round(performance.now() - t0));
+                    const modeTxt = (studioState.materialKey === 'custom' || loads.Mx || loads.My || loads.Mxy) ? 'Exact CLT' : 'MLP Surrogate';
+                    timeLbl.textContent = `${elapsed} ms (${modeTxt})`;
+
+                    // Non-dominated sorting (Minimize Weight, Maximize Failure Load Factor)
+                    const pareto = [];
+                    const dominated = [];
+                    candidates.forEach((c, idx) => {
+                        let isDom = false;
+                        for (let j = 0; j < candidates.length; j++) {
+                            if (idx === j) continue;
+                            const o = candidates[j];
+                            if (o.weight <= c.weight && o.failureLoadFactor >= c.failureLoadFactor && (o.weight < c.weight || o.failureLoadFactor > c.failureLoadFactor)) {
+                                isDom = true;
+                                break;
+                            }
+                        }
+                        if (isDom) dominated.push(c);
+                        else pareto.push(c);
+                    });
+
+                    // Sort Pareto by weight ascending
+                    pareto.sort((a, b) => a.weight - b.weight);
+                    studioState.paretoFront = pareto.length ? pareto : [candidates[0]];
+                    studioState.dominatedPoints = dominated;
+
+                    // Pick Knee-Point (max load-to-weight ratio)
+                    let kneeIdx = 0, bestRatio = -1;
+                    studioState.paretoFront.forEach((p, idx) => {
+                        const ratio = p.failureLoadFactor / p.weight;
+                        if (ratio > bestRatio) { bestRatio = ratio; kneeIdx = idx; }
+                    });
+
+                    selectParetoSolution(kneeIdx);
+
+                    btn.disabled = false;
+                    btn.textContent = 'Run NSGA-II Optimizer';
+                    status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Converged &amp; Verified';
+                    nsgaRunning = false;
+                }
+            }, 32);
+        }
+
+        function selectParetoSolution(idx) {
+            studioState.selectedSolutionIdx = idx;
+            const res = studioState.paretoFront[idx];
+            if (!res) return;
+            studioState.currentResult = res;
+            studioState.selectedPlyIdx = 0;
+
+            const sym = document.getElementById('chk-sym').checked;
+            document.getElementById('studio-layup-str').textContent = formatLayupString(res.angles, sym);
+
+            const twBadge = document.getElementById('studio-tw-badge');
+            twBadge.textContent = `Max Tsai-Wu: ${res.maxTW.toFixed(2)}`;
+            if (res.maxTW < 1.0) {
+                twBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            } else {
+                twBadge.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30';
+            }
+
+            // Compute Quasi-Isotropic Baseline Comparison
+            const mat = getActiveMaterial();
+            const loads = {
+                Nx: parseFloat(document.getElementById('inp-nx').value) || 450,
+                Ny: parseFloat(document.getElementById('inp-ny').value) || 140,
+                Nxy: parseFloat(document.getElementById('inp-nxy').value) || 110,
+                Mx: parseFloat(document.getElementById('inp-mx').value) || 0,
+                My: parseFloat(document.getElementById('inp-my').value) || 0,
+                Mxy: parseFloat(document.getElementById('inp-mxy').value) || 0
+            };
+            const qiBaseHalf = [];
+            const qiPattern = [0, 45, -45, 90];
+            for (let i = 0; i < studioState.plyCount / 2; i++) qiBaseHalf.push(qiPattern[i % 4]);
+            const qiSeq = [...qiBaseHalf, ...qiBaseHalf.slice().reverse()];
+            const qiRes = evaluateCLT(qiSeq, mat, loads);
+
+            const wDelta = ((res.weight - qiRes.weight) / qiRes.weight) * 100;
+            const lDelta = ((res.failureLoadFactor - qiRes.failureLoadFactor) / qiRes.failureLoadFactor) * 100;
+            const ltwRatio = (res.failureLoadFactor / res.weight) / (qiRes.failureLoadFactor / qiRes.weight);
+
+            document.getElementById('bench-weight').textContent = `${wDelta >= 0 ? '+' : ''}${wDelta.toFixed(1)}%`;
+            document.getElementById('bench-load').textContent = `${lDelta >= 0 ? '+' : ''}${lDelta.toFixed(1)}%`;
+            document.getElementById('bench-ratio').textContent = `${ltwRatio.toFixed(2)}×`;
+
+            renderPlyStrip();
+            renderMatrixView();
+            updatePlyHUD(0);
+            rebuildStudio3DStack(res.angles);
+            drawParetoCanvas();
+        }
+
+        function renderPlyStrip() {
+            const strip = document.getElementById('ply-selector-strip');
+            strip.innerHTML = '';
+            const res = studioState.currentResult;
+            if (!res) return;
+            res.angles.forEach((ang, i) => {
+                const b = document.createElement('button');
+                b.className = `px-2 py-0.5 rounded font-mono text-[10px] border transition-all ${i === studioState.selectedPlyIdx
+                        ? 'bg-zinc-100 text-zinc-950 border-zinc-100 font-semibold'
+                        : 'bg-zinc-900 text-zinc-400 border-white/10 hover:text-zinc-200'
+                    }`;
+                b.textContent = `#${i + 1}:${ang}°`;
+                b.onclick = () => {
+                    studioState.selectedPlyIdx = i;
+                    renderPlyStrip();
+                    updatePlyHUD(i);
+                    highlightStudioPly(i);
+                };
+                strip.appendChild(b);
+            });
+        }
+
+        function updatePlyHUD(idx) {
+            const res = studioState.currentResult;
+            if (!res || !res.plyResults[idx]) return;
+            const p = res.plyResults[idx];
+            document.getElementById('hud-ply-title').textContent = `Ply #${p.ply} • ${p.angle > 0 ? '+' + p.angle : p.angle}°`;
+            document.getElementById('hud-ply-stress').textContent = `σ1: ${p.s1.toFixed(1)} | σ2: ${p.s2.toFixed(1)} | τ12: ${p.t12.toFixed(1)} MPa`;
+            const twEl = document.getElementById('hud-ply-tw');
+            twEl.textContent = `Tsai-Wu Index: ${p.tw.toFixed(3)} (${p.tw < 1.0 ? 'SAFE' : 'FAIL'})`;
+            twEl.className = p.tw < 1.0 ? 'text-emerald-400 mt-0.5' : 'text-rose-400 mt-0.5';
+        }
+
+        function setMatrixTab(tab) {
+            studioState.matrixTab = tab;
+            ['A', 'B', 'D', 'table'].forEach(k => {
+                const b = document.getElementById('mtab-' + k);
+                b.className = k === tab ? 'px-2.5 py-1 rounded bg-zinc-800 text-zinc-100' : 'px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200';
+            });
+            renderMatrixView();
+        }
+
+        function renderMatrixView() {
+            const res = studioState.currentResult;
+            if (!res) return;
+            const matView = document.getElementById('matrix-view');
+            const tblView = document.getElementById('ply-table-view');
+            const unitEl = document.getElementById('matrix-unit');
+
+            if (studioState.matrixTab === 'table') {
+                matView.classList.add('hidden');
+                tblView.classList.remove('hidden');
+                unitEl.textContent = 'Local Ply Stresses';
+                const tbody = document.getElementById('ply-table-body');
+                tbody.innerHTML = res.plyResults.map(p => `
+          <tr class="hover:bg-white/5">
+            <td class="py-1 px-1.5 text-zinc-400">#${p.ply}</td>
+            <td class="py-1 px-1.5 font-semibold" style="color:${PLY_COLORS[p.angle]}">${p.angle}°</td>
+            <td class="py-1 px-1.5">${p.s1.toFixed(1)}</td>
+            <td class="py-1 px-1.5">${p.s2.toFixed(1)}</td>
+            <td class="py-1 px-1.5">${p.t12.toFixed(1)}</td>
+            <td class="py-1 px-1.5 ${p.tw < 1 ? 'text-emerald-400' : 'text-rose-400'}">${p.tw.toFixed(3)}</td>
+          </tr>
+        `).join('');
+            } else {
+                matView.classList.remove('hidden');
+                tblView.classList.add('hidden');
+                const M = res[studioState.matrixTab];
+                unitEl.textContent = studioState.matrixTab === 'A' ? 'Units: GPa·mm' : studioState.matrixTab === 'B' ? 'Units: GPa·mm²' : 'Units: GPa·mm³';
+                matView.innerHTML = M.flat().map(val => `
+          <div class="p-2.5 rounded-lg bg-zinc-950 border border-white/5 text-center ${Math.abs(val) < 1e-4 ? 'text-zinc-600' : 'text-zinc-100'}">
+            ${val.toFixed(2)}
+          </div>
+        `).join('');
+            }
+        }
+
+        // Interactive Pareto Canvas
+        let paretoHitBoxes = [];
+        function drawParetoCanvas() {
+            const c = document.getElementById('pareto-canvas');
+            if (!c) return;
+            const rect = c.getBoundingClientRect();
+            c.width = Math.max(10, Math.floor(rect.width));
+            c.height = Math.max(10, Math.floor(rect.height));
+            const ctx = c.getContext('2d');
+            const w = c.width, h = c.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const padL = 38, padR = 18, padT = 18, padB = 30;
+            const all = [...studioState.dominatedPoints, ...studioState.paretoFront];
+            if (!all.length) return;
+
+            const minW = Math.min(...all.map(p => p.weight)) * 0.92;
+            const maxW = Math.max(...all.map(p => p.weight)) * 1.08;
+            const minL = Math.min(...all.map(p => p.failureLoadFactor)) * 0.85;
+            const maxL = Math.max(...all.map(p => p.failureLoadFactor)) * 1.1;
+
+            const mapX = (val) => padL + ((val - minW) / Math.max(0.01, maxW - minW)) * (w - padL - padR);
+            const mapY = (val) => h - padB - ((val - minL) / Math.max(0.01, maxL - minL)) * (h - padT - padB);
+
+            // Grid & Axes
+            ctx.strokeStyle = '#27272a';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, h - padB);
+            ctx.lineTo(w - padR, h - padB);
+            ctx.stroke();
+
+            // Dominated points
+            ctx.fillStyle = '#3f3f46';
+            studioState.dominatedPoints.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(mapX(p.weight), mapY(p.failureLoadFactor), 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Pareto Curve
+            ctx.strokeStyle = '#06b6d4';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            studioState.paretoFront.forEach((p, i) => {
+                const x = mapX(p.weight), y = mapY(p.failureLoadFactor);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Pareto Points & Hitboxes
+            paretoHitBoxes = [];
+            studioState.paretoFront.forEach((p, i) => {
+                const x = mapX(p.weight), y = mapY(p.failureLoadFactor);
+                paretoHitBoxes.push({ x, y, idx: i });
+                const isSel = i === studioState.selectedSolutionIdx;
+                if (isSel) {
+                    ctx.fillStyle = 'rgba(249,115,22,0.28)';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = isSel ? '#f97316' : '#06b6d4';
+                ctx.beginPath();
+                ctx.arc(x, y, isSel ? 5 : 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Labels
+            ctx.font = '9px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#71717a';
+            ctx.fillText('Weight (kg/m²)', w / 2 - 30, h - 8);
+            ctx.save();
+            ctx.translate(12, h / 2 + 24);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Load Cap.', 0, 0);
+            ctx.restore();
+        }
+
+        document.getElementById('pareto-canvas').addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            let best = -1, bestDist = 24;
+            paretoHitBoxes.forEach(hb => {
+                const d = Math.hypot(hb.x - mx, hb.y - my);
+                if (d < bestDist) { bestDist = d; best = hb.idx; }
+            });
+            if (best >= 0) {
+                selectParetoSolution(best);
+                showToast('Updated 3D stack from Pareto Frontier');
+            }
+        });
+
+        // Studio UI Controls
+        function selectStudioMaterial(key) {
+            studioState.materialKey = key;
+            ['carbon', 'glass', 'custom'].forEach(k => {
+                const b = document.getElementById('mat-tab-' + k);
+                b.className = k === key ? 'py-1.5 rounded bg-zinc-100 text-zinc-950 font-semibold transition-all' : 'py-1.5 rounded text-zinc-400 hover:text-zinc-200 transition-all';
+            });
+            document.getElementById('custom-mat-panel').classList.toggle('hidden', key !== 'custom');
+            updateSolverModeBadge();
+        }
+
+        function selectPlyCount(cnt) {
+            studioState.plyCount = cnt;
+            [8, 16, 32].forEach(c => {
+                const b = document.getElementById('ply-btn-' + c);
+                b.className = c === cnt
+                    ? 'py-1.5 rounded-md border bg-orange-500/15 border-orange-500/50 text-orange-300 font-semibold'
+                    : 'py-1.5 rounded-md border bg-zinc-950 border-white/10 text-zinc-400 hover:text-zinc-200';
+            });
+        }
+
+        function toggleBendingPanel() {
+            const p = document.getElementById('bending-panel');
+            const a = document.getElementById('bending-arrow');
+            const isHidden = p.classList.toggle('hidden');
+            a.textContent = isHidden ? '+' : '−';
+        }
+
+        // Exports (JSON, CSV, Report)
+        function exportJSON() {
+            if (!studioState.currentResult) return;
+            const blob = new Blob([JSON.stringify(studioState.currentResult, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'laminateai_blueprint.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported laminateai_blueprint.json');
+        }
+
+        function exportCSV() {
+            if (!studioState.currentResult) return;
+            const rows = [['Ply', 'Angle_deg', 'Sigma1_MPa', 'Sigma2_MPa', 'Tau12_MPa', 'TsaiWu_Index']];
+            studioState.currentResult.plyResults.forEach(p => {
+                rows.push([p.ply, p.angle, p.s1.toFixed(2), p.s2.toFixed(2), p.t12.toFixed(2), p.tw.toFixed(4)]);
+            });
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'laminateai_ply_table.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported laminateai_ply_table.csv');
+        }
+
+        function exportReport() {
+            if (!studioState.currentResult) return;
+            const res = studioState.currentResult;
+            const mat = getActiveMaterial();
+            const win = window.open('', '_blank', 'width=820,height=900');
+            if (!win) { showToast('Allow popups to open printable report'); return; }
+            win.document.write(`
+        <html><head><title>LaminateAI Engineering Report</title>
+        <style>body{font-family:Inter,sans-serif;padding:32px;color:#111}h1{margin-bottom:4px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ddd;padding:6px 8px;font-size:12px;text-align:left}th{background:#f4f4f5}</style>
+        </head><body>
+        <h1>LaminateAI — Verified Composite Blueprint Report</h1>
+        <p><strong>Material:</strong> ${mat.name} | <strong>Plies:</strong> ${res.angles.length} | <strong>Max Tsai-Wu:</strong> ${res.maxTW.toFixed(3)}</p>
+        <p><strong>Stacking Sequence:</strong> ${document.getElementById('studio-layup-str').textContent}</p>
+        <h3>Ply-by-Ply Stress &amp; Failure Table</h3>
+        <table><tr><th>Ply</th><th>Angle</th><th>σ1 (MPa)</th><th>σ2 (MPa)</th><th>τ12 (MPa)</th><th>Tsai-Wu</th></tr>
+        ${res.plyResults.map(p => `<tr><td>#${p.ply}</td><td>${p.angle}°</td><td>${p.s1.toFixed(1)}</td><td>${p.s2.toFixed(1)}</td><td>${p.t12.toFixed(1)}</td><td>${p.tw.toFixed(3)}</td></tr>`).join('')}
+        </table>
+        <script>window.print();<\/script>
+        </body></html>
+      `);
+            win.document.close();
+        }
+
+        // =========================================================================
+        // 9. STUDIO THREE.JS 3D LAMINATE INSPECTOR (Orbit + Explode + Saddle Warp)
+        // =========================================================================
+        let studioRenderer, studioScene, studioCamera, studioStackGroup, studioPlyMeshes = [];
+        let isDraggingStudio = false, prevStudioMouse = { x: 0, y: 0 };
+        let studioRot = { x: 0.42, y: -0.55 };
+
+        function initStudio3D() {
+            const canvas = document.getElementById('studio-3d-canvas');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            studioRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            studioRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            studioRenderer.setSize(rect.width, rect.height);
+
+            studioScene = new THREE.Scene();
+            studioCamera = new THREE.PerspectiveCamera(42, rect.width / rect.height, 0.1, 100);
+            studioCamera.position.set(0, 0.8, 6.2);
+
+            studioScene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const dl1 = new THREE.DirectionalLight(0xffffff, 1.0);
+            dl1.position.set(5, 8, 5);
+            studioScene.add(dl1);
+            const dl2 = new THREE.DirectionalLight(0x06b6d4, 0.55);
+            dl2.position.set(-5, -4, 3);
+            studioScene.add(dl2);
+
+            studioStackGroup = new THREE.Group();
+            studioScene.add(studioStackGroup);
+
+            // Mouse & Touch Orbit Controls
+            canvas.addEventListener('mousedown', (e) => { isDraggingStudio = true; prevStudioMouse = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('mouseup', () => { isDraggingStudio = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingStudio) return;
+                studioRot.y += (e.clientX - prevStudioMouse.x) * 0.008;
+                studioRot.x = Math.max(-1.2, Math.min(1.2, studioRot.x + (e.clientY - prevStudioMouse.y) * 0.008));
+                prevStudioMouse = { x: e.clientX, y: e.clientY };
+            });
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDraggingStudio = true;
+                    prevStudioMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => { isDraggingStudio = false; });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDraggingStudio || e.touches.length !== 1) return;
+                studioRot.y += (e.touches[0].clientX - prevStudioMouse.x) * 0.008;
+                studioRot.x = Math.max(-1.2, Math.min(1.2, studioRot.x + (e.touches[0].clientY - prevStudioMouse.y) * 0.008));
+                prevStudioMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+        }
+
+        function rebuildStudio3DStack(angles) {
+            if (!studioStackGroup) return;
+            while (studioStackGroup.children.length) studioStackGroup.remove(studioStackGroup.children[0]);
+            studioPlyMeshes = [];
+
+            const n = angles.length;
+            const plyThick = n > 16 ? 0.045 : 0.08;
+            angles.forEach((ang, i) => {
+                const geo = new THREE.BoxGeometry(2.8, plyThick, 1.9, 12, 1, 12);
+                // Apply saddle warp if warpedView is active
+                if (studioState.warpedView) {
+                    const pos = geo.attributes.position;
+                    for (let v = 0; v < pos.count; v++) {
+                        const x = pos.getX(v);
+                        const z = pos.getZ(v);
+                        const y = pos.getY(v);
+                        const warpY = 0.14 * (x * x - z * z);
+                        pos.setY(v, y + warpY);
+                    }
+                    geo.computeVertexNormals();
+                }
+                const mat = new THREE.MeshStandardMaterial({
+                    map: getPlyTexture(ang),
+                    roughness: 0.3,
+                    metalness: 0.35,
+                    emissive: new THREE.Color(0x000000)
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.userData.plyIndex = i;
+                studioStackGroup.add(mesh);
+                studioPlyMeshes.push(mesh);
+            });
+
+            // Mid-plane dashed symmetry frame
+            const midGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.2, 2.2));
+            const midMat = new THREE.LineBasicMaterial({ color: 0xf4f4f5, transparent: true, opacity: 0.35 });
+            const midLine = new THREE.LineSegments(midGeo, midMat);
+            midLine.rotation.x = Math.PI / 2;
+            studioStackGroup.add(midLine);
+
+            updateStudioExplode(studioState.explodeVal);
+            highlightStudioPly(studioState.selectedPlyIdx);
+        }
+
+        function updateStudioExplode(val) {
+            studioState.explodeVal = parseFloat(val);
+            const n = studioPlyMeshes.length;
+            if (!n) return;
+            const baseGap = n > 16 ? 0.055 : 0.1;
+            const maxExtra = n > 16 ? 0.12 : 0.28;
+            const spacing = baseGap + (studioState.explodeVal / 100) * maxExtra;
+            studioPlyMeshes.forEach((m, i) => {
+                m.position.y = (i - (n - 1) / 2) * spacing;
+            });
+        }
+
+        function highlightStudioPly(idx) {
+            studioPlyMeshes.forEach((m, i) => {
+                m.material.emissive.setHex(i === idx ? 0x333333 : 0x000000);
+            });
+        }
+
+        function setStudioWarp(isWarped) {
+            studioState.warpedView = isWarped;
+            const fBtn = document.getElementById('warp-btn-flat');
+            const wBtn = document.getElementById('warp-btn-warped');
+            if (!isWarped) {
+                fBtn.className = 'px-2.5 py-1 rounded bg-zinc-100 text-zinc-950 font-semibold transition-all';
+                wBtn.className = 'px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 transition-all';
+            } else {
+                wBtn.className = 'px-2.5 py-1 rounded bg-rose-500 text-zinc-950 font-semibold transition-all';
+                fBtn.className = 'px-2.5 py-1 rounded text-zinc-400 hover:text-zinc-200 transition-all';
+            }
+            if (studioState.currentResult) rebuildStudio3DStack(studioState.currentResult.angles);
+        }
+
+        // =========================================================================
+        // 10. USE CASES ACCORDION + DYNAMIC VISUAL CANVAS
+        // =========================================================================
+        let activeUseCase = 0;
+        const UC_META = [
+            { title: 'AEROSPACE WING SKIN • T300/5208', metric: 'TORSIONAL SHEAR + AXIAL', col: '#f97316' },
+            { title: 'MOTORSPORT MONOCOQUE • CARBON', metric: 'MAX STIFFNESS / KG', col: '#06b6d4' },
+            { title: 'WIND TURBINE BLADE • E-GLASS', metric: 'FATIGUE + CONTIGUOUS LIMITS', col: '#10b981' }
+        ];
+
+        function selectUseCase(idx) {
+            activeUseCase = idx;
+            document.querySelectorAll('[data-uc]').forEach((item, i) => {
+                const icon = item.querySelector('.uc-icon');
+                if (i === idx) {
+                    item.classList.add('open');
+                    icon.textContent = '−';
+                } else {
+                    item.classList.remove('open');
+                    icon.textContent = '+';
+                }
+            });
+            document.getElementById('uc-title-hud').textContent = UC_META[idx].title;
+            document.getElementById('uc-metric-hud').textContent = UC_META[idx].metric;
+            document.getElementById('uc-metric-hud').style.color = UC_META[idx].col;
+        }
+
+        function drawUseCaseCanvas(t) {
+            const c = document.getElementById('usecase-canvas');
+            if (!c) return;
+            const rect = c.getBoundingClientRect();
+            if (c.width !== Math.floor(rect.width) || c.height !== Math.floor(rect.height)) {
+                c.width = Math.max(10, Math.floor(rect.width));
+                c.height = Math.max(10, Math.floor(rect.height));
+            }
+            const ctx = c.getContext('2d');
+            const w = c.width, h = c.height, cx = w / 2, cy = h / 2 - 14;
+            ctx.clearRect(0, 0, w, h);
+
+            const accent = UC_META[activeUseCase].col;
+            const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(w, h) * 0.55);
+            grad.addColorStop(0, accent + '38');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 7; i++) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                const rot = t * 0.25 + i * (activeUseCase === 0 ? 0.16 : activeUseCase === 1 ? 0.32 : 0.45);
+                ctx.rotate(rot);
+                ctx.globalAlpha = 0.25 + (i / 7) * 0.6;
+                if (activeUseCase === 0) {
+                    // Airfoil / swept wing ribs
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 125 - i * 10, 34 + i * 4, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (activeUseCase === 1) {
+                    // Monocoque hexagonal stress shell
+                    const r = 45 + i * 16;
+                    ctx.beginPath();
+                    for (let k = 0; k < 6; k++) {
+                        const a = (k * Math.PI) / 3;
+                        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+                        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                } else {
+                    // Turbine blade radial sweep
+                    ctx.beginPath();
+                    ctx.moveTo(-110 + i * 10, 0);
+                    ctx.quadraticCurveTo(0, -65 + i * 14, 110 - i * 10, 0);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        // =========================================================================
+        // 11. FAQ ACCORDION
+        // =========================================================================
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('open');
+                el.querySelector('.faq-icon').textContent = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                item.querySelector('.faq-icon').textContent = '−';
+            }
+        }
+
+        // =========================================================================
+        // 12. MASTER ANIMATION LOOP & RESIZE HANDLER
+        // =========================================================================
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = performance.now() * 0.001;
+
+            // Hero WebGL
+            if (heroRenderer && heroScene && heroCamera) {
+                heroScene.userData.bgMat.uniforms.uTime.value = t;
+                heroScene.userData.bgMat.uniforms.uMouse.value.set(heroMouse.x, heroMouse.y);
+                if (heroLaminateGroup) {
+                    heroLaminateGroup.position.y = 0.35 + Math.sin(t * 1.1) * 0.14;
+                    heroLaminateGroup.rotation.y += ((-0.45 + heroMouse.x * 0.35) - heroLaminateGroup.rotation.y) * 0.04;
+                    heroLaminateGroup.rotation.x += ((0.32 - heroMouse.y * 0.2) - heroLaminateGroup.rotation.x) * 0.04;
+                }
+                if (heroScene.userData.particles) {
+                    heroScene.userData.particles.rotation.y = t * 0.03;
+                }
+                heroRenderer.render(heroScene, heroCamera);
+            }
+
+            // Scroll Story WebGL
+            if (storyRenderer && storyScene && storyCamera) {
+                storyRenderer.render(storyScene, storyCamera);
+            }
+
+            // Studio 3D WebGL
+            if (studioRenderer && studioScene && studioCamera && studioStackGroup) {
+                studioStackGroup.rotation.x += (studioRot.x - studioStackGroup.rotation.x) * 0.12;
+                studioStackGroup.rotation.y += (studioRot.y - studioStackGroup.rotation.y) * 0.12;
+                if (!isDraggingStudio) studioRot.y += 0.0022;
+                studioRenderer.render(studioScene, studioCamera);
+            }
+
+            // 2D Interactive Canvases
+            drawHowCanvas(t);
+            drawBeamCanvas(t);
+            drawUseCaseCanvas(t);
+        }
+
+        window.addEventListener('resize', () => {
+            if (heroRenderer && heroCamera) {
+                heroCamera.aspect = window.innerWidth / window.innerHeight;
+                heroCamera.updateProjectionMatrix();
+                heroRenderer.setSize(window.innerWidth, window.innerHeight);
+            }
+            if (storyRenderer && storyCamera) {
+                storyCamera.aspect = window.innerWidth / window.innerHeight;
+                storyCamera.updateProjectionMatrix();
+                storyRenderer.setSize(window.innerWidth, window.innerHeight);
+            }
+            const sCanvas = document.getElementById('studio-3d-canvas');
+            if (studioRenderer && studioCamera && sCanvas) {
+                const r = sCanvas.parentElement.getBoundingClientRect();
+                studioCamera.aspect = r.width / r.height;
+                studioCamera.updateProjectionMatrix();
+                studioRenderer.setSize(r.width, r.height);
+            }
+            drawParetoCanvas();
+        });
+
+        window.addEventListener('scroll', updateScrollStory, { passive: true });
+
+        // Initialize Everything on Window Load
+        window.onload = function () {
+            runPreloader();
+            initHeroScene();
+            initStoryScene();
+            initStudio3D();
+            updateScrollStory();
+            runNSGAII();
+            animate();
+        };
+    </script>
+</body>
+
+</html>

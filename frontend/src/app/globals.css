@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-amber: #d97706;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+}
+
+html.dark {
+  color-scheme: dark;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --accent-amber: #f59e0b;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f5f1;
+  color: #0f172a;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark,
+html.dark body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+/* Reusable Calibrated Frosted Glass Surfaces */
+.glass-panel,
+.glass-drawer {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 36px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+html.dark .glass-panel,
+html.dark .glass-drawer {
+  background: rgba(10, 10, 14, 0.72);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 48px rgba(0, 0, 0, 0.55);
+  color: #f4f4f5;
+}
+
+.glass-rail {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html.dark .glass-rail {
+  background: rgba(9, 9, 12, 0.74);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-nav {
+  background: rgba(246, 245, 241, 0.82);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html.dark .glass-nav {
+  background: rgba(9, 9, 11, 0.74);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html.dark .glass-card {
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cad-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html.dark .cad-panel {
+  background: #101013;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efede6;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Tabular numerals for engineering readouts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visible discipline */
+:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline: 2px solid #f59e0b;
+}
+
+/* Preloader Aperture */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0b0b0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+}
+
+.preloader-overlay.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-crest {
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+}
+
+.preloader-overlay.expand .preloader-crest {
+  transform: scale(14);
+  opacity: 0;
+}
+
+/* Range Slider Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(15, 23, 42, 0.14);
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+html.dark input[type="range"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #f6f5f1;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+html.dark input[type="range"]::-webkit-slider-thumb {
+  background: #f4f4f5;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Thermal Horizon Gradients */
+.atmosphere-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 20% 70%, rgba(14, 165, 233, 0.09), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 80% 35%, rgba(217, 119, 6, 0.13), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(225, 29, 72, 0.07), transparent 60%),
+    #f6f5f1;
+}
+
+html.dark .atmosphere-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 20% 70%, rgba(6, 182, 212, 0.2), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 80% 35%, rgba(249, 115, 22, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(251, 113, 133, 0.14), transparent 60%),
+    #09090b;
+}
+
+.footer-horizon {
+  background:
+    radial-gradient(
+      ellipse 90% 55% at 50% 108%,
+      rgba(217, 119, 6, 0.2) 0%,
+      rgba(225, 29, 72, 0.08) 28%,
+      rgba(14, 165, 233, 0.07) 54%,
+      rgba(246, 245, 241, 0) 78%
+    ),
+    #f6f5f1;
+}
+
+html.dark .footer-horizon {
+  background:
+    radial-gradient(
+      ellipse 90% 55% at 50% 108%,
+      rgba(249, 115, 22, 0.5) 0%,
+      rgba(251, 113, 133, 0.26) 28%,
+      rgba(6, 182, 212, 0.18) 54%,
+      rgba(9, 9, 11, 0) 78%
+    ),
+    radial-gradient(ellipse 50% 35% at 30% 100%, rgba(250, 204, 21, 0.24), transparent 65%),
+    #09090b;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 3.2s ease-in-out infinite;
+}
+
+/* Accordion transitions */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item.open .accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}

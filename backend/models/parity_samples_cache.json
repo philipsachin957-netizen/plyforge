@@ -1,0 +1,1352 @@
+[
+  {
+    "sample_id": 5235,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 108.7,
+    "predicted_capacity_kn_m": 107.21,
+    "actual_tsai_wu": 3.4791,
+    "predicted_tsai_wu": 3.5464
+  },
+  {
+    "sample_id": 14044,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 289.51,
+    "predicted_capacity_kn_m": 279.87,
+    "actual_tsai_wu": 3.6327,
+    "predicted_tsai_wu": 3.7117
+  },
+  {
+    "sample_id": 6525,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 817.45,
+    "predicted_capacity_kn_m": 799.17,
+    "actual_tsai_wu": 0.4935,
+    "predicted_tsai_wu": 0.5244
+  },
+  {
+    "sample_id": 10847,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 75.23,
+    "predicted_capacity_kn_m": 75.93,
+    "actual_tsai_wu": 5.0214,
+    "predicted_tsai_wu": 5.0944
+  },
+  {
+    "sample_id": 1408,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1034.61,
+    "predicted_capacity_kn_m": 1016.5,
+    "actual_tsai_wu": 0.0078,
+    "predicted_tsai_wu": 0.0014
+  },
+  {
+    "sample_id": 8685,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 224.67,
+    "predicted_capacity_kn_m": 246.07,
+    "actual_tsai_wu": 0.2886,
+    "predicted_tsai_wu": 0.2206
+  },
+  {
+    "sample_id": 10776,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 632.47,
+    "predicted_capacity_kn_m": 666.03,
+    "actual_tsai_wu": 0.889,
+    "predicted_tsai_wu": 0.8228
+  },
+  {
+    "sample_id": 3423,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 245.05,
+    "predicted_capacity_kn_m": 240.26,
+    "actual_tsai_wu": 2.5566,
+    "predicted_tsai_wu": 2.5856
+  },
+  {
+    "sample_id": 8799,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1421.83,
+    "predicted_capacity_kn_m": 1419.48,
+    "actual_tsai_wu": 0.3678,
+    "predicted_tsai_wu": 0.3857
+  },
+  {
+    "sample_id": 10361,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 453.81,
+    "predicted_capacity_kn_m": 458.39,
+    "actual_tsai_wu": 0.666,
+    "predicted_tsai_wu": 0.6633
+  },
+  {
+    "sample_id": 9022,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1208.04,
+    "predicted_capacity_kn_m": 1247.77,
+    "actual_tsai_wu": 0.2235,
+    "predicted_tsai_wu": 0.2067
+  },
+  {
+    "sample_id": 9279,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 145.52,
+    "predicted_capacity_kn_m": 144.03,
+    "actual_tsai_wu": 10.8456,
+    "predicted_tsai_wu": 11.0982
+  },
+  {
+    "sample_id": 11817,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 124.34,
+    "predicted_capacity_kn_m": 122.21,
+    "actual_tsai_wu": 8.1945,
+    "predicted_tsai_wu": 8.4767
+  },
+  {
+    "sample_id": 671,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 212.59,
+    "predicted_capacity_kn_m": 211.37,
+    "actual_tsai_wu": 3.4054,
+    "predicted_tsai_wu": 3.3778
+  },
+  {
+    "sample_id": 5217,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1119.13,
+    "predicted_capacity_kn_m": 1195.86,
+    "actual_tsai_wu": 0.1325,
+    "predicted_tsai_wu": 0.1217
+  },
+  {
+    "sample_id": 8039,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 509.62,
+    "predicted_capacity_kn_m": 519.03,
+    "actual_tsai_wu": 1.0711,
+    "predicted_tsai_wu": 1.0515
+  },
+  {
+    "sample_id": 7317,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 2442.47,
+    "predicted_capacity_kn_m": 2479.8,
+    "actual_tsai_wu": 0.0516,
+    "predicted_tsai_wu": 0.0509
+  },
+  {
+    "sample_id": 3178,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 305.92,
+    "predicted_capacity_kn_m": 298.38,
+    "actual_tsai_wu": 0.3617,
+    "predicted_tsai_wu": 0.4103
+  },
+  {
+    "sample_id": 14552,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 1604.16,
+    "predicted_capacity_kn_m": 1508.74,
+    "actual_tsai_wu": -0.019,
+    "predicted_tsai_wu": -0.0107
+  },
+  {
+    "sample_id": 4040,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 452.57,
+    "predicted_capacity_kn_m": 458.69,
+    "actual_tsai_wu": 0.8275,
+    "predicted_tsai_wu": 0.8299
+  },
+  {
+    "sample_id": 7407,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 362.97,
+    "predicted_capacity_kn_m": 363.31,
+    "actual_tsai_wu": 0.4963,
+    "predicted_tsai_wu": 0.4938
+  },
+  {
+    "sample_id": 14801,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 67.42,
+    "predicted_capacity_kn_m": 69.17,
+    "actual_tsai_wu": 0.5474,
+    "predicted_tsai_wu": 0.5702
+  },
+  {
+    "sample_id": 13622,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 83.03,
+    "predicted_capacity_kn_m": 81.57,
+    "actual_tsai_wu": 2.7755,
+    "predicted_tsai_wu": 2.8967
+  },
+  {
+    "sample_id": 7210,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 233.42,
+    "predicted_capacity_kn_m": 222.05,
+    "actual_tsai_wu": 10.9893,
+    "predicted_tsai_wu": 11.6144
+  },
+  {
+    "sample_id": 503,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 781.01,
+    "predicted_capacity_kn_m": 772.04,
+    "actual_tsai_wu": 0.2032,
+    "predicted_tsai_wu": 0.2232
+  },
+  {
+    "sample_id": 8542,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 176.2,
+    "predicted_capacity_kn_m": 177.7,
+    "actual_tsai_wu": 4.7426,
+    "predicted_tsai_wu": 4.6836
+  },
+  {
+    "sample_id": 12440,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 407.05,
+    "predicted_capacity_kn_m": 414.35,
+    "actual_tsai_wu": 0.9208,
+    "predicted_tsai_wu": 0.9028
+  },
+  {
+    "sample_id": 5146,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 692.17,
+    "predicted_capacity_kn_m": 683.42,
+    "actual_tsai_wu": 0.1589,
+    "predicted_tsai_wu": 0.1597
+  },
+  {
+    "sample_id": 1270,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 60.24,
+    "predicted_capacity_kn_m": 60.66,
+    "actual_tsai_wu": 11.0029,
+    "predicted_tsai_wu": 11.0622
+  },
+  {
+    "sample_id": 6644,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 341.56,
+    "predicted_capacity_kn_m": 342.01,
+    "actual_tsai_wu": 0.186,
+    "predicted_tsai_wu": 0.204
+  },
+  {
+    "sample_id": 10834,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 947.1,
+    "predicted_capacity_kn_m": 1019.83,
+    "actual_tsai_wu": 0.0077,
+    "predicted_tsai_wu": -0.0231
+  },
+  {
+    "sample_id": 2126,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 419.7,
+    "predicted_capacity_kn_m": 421.87,
+    "actual_tsai_wu": 1.3383,
+    "predicted_tsai_wu": 1.3351
+  },
+  {
+    "sample_id": 5322,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 342.8,
+    "predicted_capacity_kn_m": 336.59,
+    "actual_tsai_wu": -0.1775,
+    "predicted_tsai_wu": -0.1765
+  },
+  {
+    "sample_id": 11240,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1101.44,
+    "predicted_capacity_kn_m": 1112.93,
+    "actual_tsai_wu": 0.4357,
+    "predicted_tsai_wu": 0.4114
+  },
+  {
+    "sample_id": 13943,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 417.37,
+    "predicted_capacity_kn_m": 406.98,
+    "actual_tsai_wu": 1.4946,
+    "predicted_tsai_wu": 1.5663
+  },
+  {
+    "sample_id": 7283,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 76.06,
+    "predicted_capacity_kn_m": 76.11,
+    "actual_tsai_wu": 20.7618,
+    "predicted_tsai_wu": 20.5246
+  },
+  {
+    "sample_id": 13121,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 173.4,
+    "predicted_capacity_kn_m": 172.09,
+    "actual_tsai_wu": 5.9082,
+    "predicted_tsai_wu": 6.1321
+  },
+  {
+    "sample_id": 3866,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 522.32,
+    "predicted_capacity_kn_m": 518.57,
+    "actual_tsai_wu": 0.6594,
+    "predicted_tsai_wu": 0.6687
+  },
+  {
+    "sample_id": 1138,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 177.33,
+    "predicted_capacity_kn_m": 174.61,
+    "actual_tsai_wu": 0.3597,
+    "predicted_tsai_wu": 0.3832
+  },
+  {
+    "sample_id": 3650,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 385.53,
+    "predicted_capacity_kn_m": 380.2,
+    "actual_tsai_wu": 0.4219,
+    "predicted_tsai_wu": 0.5402
+  },
+  {
+    "sample_id": 10259,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1643.19,
+    "predicted_capacity_kn_m": 1778.81,
+    "actual_tsai_wu": -0.0174,
+    "predicted_tsai_wu": -0.0846
+  },
+  {
+    "sample_id": 3635,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 828.49,
+    "predicted_capacity_kn_m": 935.08,
+    "actual_tsai_wu": 0.0079,
+    "predicted_tsai_wu": -0.0048
+  },
+  {
+    "sample_id": 1872,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 134.81,
+    "predicted_capacity_kn_m": 135.79,
+    "actual_tsai_wu": 0.3075,
+    "predicted_tsai_wu": 0.3218
+  },
+  {
+    "sample_id": 9709,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 613.28,
+    "predicted_capacity_kn_m": 582.91,
+    "actual_tsai_wu": -0.1321,
+    "predicted_tsai_wu": -0.1086
+  },
+  {
+    "sample_id": 13681,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 118.42,
+    "predicted_capacity_kn_m": 118.17,
+    "actual_tsai_wu": 8.7648,
+    "predicted_tsai_wu": 8.6107
+  },
+  {
+    "sample_id": 9243,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 261.33,
+    "predicted_capacity_kn_m": 261.97,
+    "actual_tsai_wu": 0.6195,
+    "predicted_tsai_wu": 0.5721
+  },
+  {
+    "sample_id": 8177,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 88.9,
+    "predicted_capacity_kn_m": 86.78,
+    "actual_tsai_wu": 31.3503,
+    "predicted_tsai_wu": 32.332
+  },
+  {
+    "sample_id": 11278,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 366.92,
+    "predicted_capacity_kn_m": 380.21,
+    "actual_tsai_wu": 0.2114,
+    "predicted_tsai_wu": 0.2124
+  },
+  {
+    "sample_id": 6384,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 145.89,
+    "predicted_capacity_kn_m": 140.22,
+    "actual_tsai_wu": 4.9984,
+    "predicted_tsai_wu": 5.2071
+  },
+  {
+    "sample_id": 5511,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 609.59,
+    "predicted_capacity_kn_m": 601.55,
+    "actual_tsai_wu": 0.2096,
+    "predicted_tsai_wu": 0.2113
+  },
+  {
+    "sample_id": 3017,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 100.85,
+    "predicted_capacity_kn_m": 100.98,
+    "actual_tsai_wu": 4.1962,
+    "predicted_tsai_wu": 4.3899
+  },
+  {
+    "sample_id": 6779,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 8358.45,
+    "predicted_capacity_kn_m": 6269.47,
+    "actual_tsai_wu": -0.0492,
+    "predicted_tsai_wu": -0.032
+  },
+  {
+    "sample_id": 8508,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 540.69,
+    "predicted_capacity_kn_m": 569.48,
+    "actual_tsai_wu": 0.2126,
+    "predicted_tsai_wu": 0.2012
+  },
+  {
+    "sample_id": 10230,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 100.03,
+    "predicted_capacity_kn_m": 100.49,
+    "actual_tsai_wu": 0.4074,
+    "predicted_tsai_wu": 0.4144
+  },
+  {
+    "sample_id": 8890,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 854.68,
+    "predicted_capacity_kn_m": 847.87,
+    "actual_tsai_wu": 0.0942,
+    "predicted_tsai_wu": 0.0921
+  },
+  {
+    "sample_id": 4659,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 248.81,
+    "predicted_capacity_kn_m": 245.27,
+    "actual_tsai_wu": 0.7737,
+    "predicted_tsai_wu": 0.7884
+  },
+  {
+    "sample_id": 2719,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 130.24,
+    "predicted_capacity_kn_m": 129.1,
+    "actual_tsai_wu": 0.1344,
+    "predicted_tsai_wu": 0.1349
+  },
+  {
+    "sample_id": 5399,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 815.01,
+    "predicted_capacity_kn_m": 802.31,
+    "actual_tsai_wu": 0.4507,
+    "predicted_tsai_wu": 0.4302
+  },
+  {
+    "sample_id": 5772,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1626.85,
+    "predicted_capacity_kn_m": 1550.62,
+    "actual_tsai_wu": 0.2787,
+    "predicted_tsai_wu": 0.3113
+  },
+  {
+    "sample_id": 13463,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 326.92,
+    "predicted_capacity_kn_m": 324.51,
+    "actual_tsai_wu": 1.8416,
+    "predicted_tsai_wu": 1.8322
+  },
+  {
+    "sample_id": 7232,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 259.73,
+    "predicted_capacity_kn_m": 265.63,
+    "actual_tsai_wu": 0.4018,
+    "predicted_tsai_wu": 0.3488
+  },
+  {
+    "sample_id": 1962,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1144.12,
+    "predicted_capacity_kn_m": 1303.32,
+    "actual_tsai_wu": 0.0862,
+    "predicted_tsai_wu": 0.0693
+  },
+  {
+    "sample_id": 3511,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 205.66,
+    "predicted_capacity_kn_m": 203.75,
+    "actual_tsai_wu": 0.906,
+    "predicted_tsai_wu": 0.9244
+  },
+  {
+    "sample_id": 9699,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 627.61,
+    "predicted_capacity_kn_m": 670.69,
+    "actual_tsai_wu": 0.4232,
+    "predicted_tsai_wu": 0.4085
+  },
+  {
+    "sample_id": 5551,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 248.86,
+    "predicted_capacity_kn_m": 234.22,
+    "actual_tsai_wu": 0.6914,
+    "predicted_tsai_wu": 0.7933
+  },
+  {
+    "sample_id": 5205,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 111.38,
+    "predicted_capacity_kn_m": 111.46,
+    "actual_tsai_wu": 0.896,
+    "predicted_tsai_wu": 0.8954
+  },
+  {
+    "sample_id": 600,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1159.13,
+    "predicted_capacity_kn_m": 1149.65,
+    "actual_tsai_wu": 0.2395,
+    "predicted_tsai_wu": 0.2505
+  },
+  {
+    "sample_id": 6346,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 802.21,
+    "predicted_capacity_kn_m": 876.04,
+    "actual_tsai_wu": 0.6177,
+    "predicted_tsai_wu": 0.5526
+  },
+  {
+    "sample_id": 688,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 750.86,
+    "predicted_capacity_kn_m": 720.61,
+    "actual_tsai_wu": 0.0894,
+    "predicted_tsai_wu": 0.0764
+  },
+  {
+    "sample_id": 12446,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 148.09,
+    "predicted_capacity_kn_m": 152.12,
+    "actual_tsai_wu": 5.4075,
+    "predicted_tsai_wu": 5.3025
+  },
+  {
+    "sample_id": 1425,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 184.24,
+    "predicted_capacity_kn_m": 187.86,
+    "actual_tsai_wu": -0.0402,
+    "predicted_tsai_wu": 0.0884
+  },
+  {
+    "sample_id": 9635,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 155.86,
+    "predicted_capacity_kn_m": 156.55,
+    "actual_tsai_wu": 5.8349,
+    "predicted_tsai_wu": 5.8033
+  },
+  {
+    "sample_id": 8346,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 95.51,
+    "predicted_capacity_kn_m": 93.74,
+    "actual_tsai_wu": 7.5198,
+    "predicted_tsai_wu": 7.6008
+  },
+  {
+    "sample_id": 8561,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 240.37,
+    "predicted_capacity_kn_m": 241.24,
+    "actual_tsai_wu": 4.7772,
+    "predicted_tsai_wu": 4.8999
+  },
+  {
+    "sample_id": 4529,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 72.69,
+    "predicted_capacity_kn_m": 71.04,
+    "actual_tsai_wu": 1.4489,
+    "predicted_tsai_wu": 1.5269
+  },
+  {
+    "sample_id": 821,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1472.16,
+    "predicted_capacity_kn_m": 1531.1,
+    "actual_tsai_wu": 0.0755,
+    "predicted_tsai_wu": 0.056
+  },
+  {
+    "sample_id": 1294,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 96.44,
+    "predicted_capacity_kn_m": 98.02,
+    "actual_tsai_wu": 7.5072,
+    "predicted_tsai_wu": 7.593
+  },
+  {
+    "sample_id": 10677,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 759.65,
+    "predicted_capacity_kn_m": 771.5,
+    "actual_tsai_wu": 0.1177,
+    "predicted_tsai_wu": 0.1318
+  },
+  {
+    "sample_id": 11610,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 158.65,
+    "predicted_capacity_kn_m": 155.46,
+    "actual_tsai_wu": 3.5813,
+    "predicted_tsai_wu": 3.8687
+  },
+  {
+    "sample_id": 1769,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 269.73,
+    "predicted_capacity_kn_m": 266.99,
+    "actual_tsai_wu": 2.8134,
+    "predicted_tsai_wu": 2.9997
+  },
+  {
+    "sample_id": 9487,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 533.81,
+    "predicted_capacity_kn_m": 561.25,
+    "actual_tsai_wu": 1.3539,
+    "predicted_tsai_wu": 1.2294
+  },
+  {
+    "sample_id": 8024,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 239.87,
+    "predicted_capacity_kn_m": 240.41,
+    "actual_tsai_wu": 4.574,
+    "predicted_tsai_wu": 4.4339
+  },
+  {
+    "sample_id": 5901,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 77.42,
+    "predicted_capacity_kn_m": 76.45,
+    "actual_tsai_wu": 24.3518,
+    "predicted_tsai_wu": 24.2075
+  },
+  {
+    "sample_id": 2506,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 798.85,
+    "predicted_capacity_kn_m": 876.19,
+    "actual_tsai_wu": 0.151,
+    "predicted_tsai_wu": 0.1121
+  },
+  {
+    "sample_id": 12586,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 859.85,
+    "predicted_capacity_kn_m": 858.62,
+    "actual_tsai_wu": 0.0835,
+    "predicted_tsai_wu": 0.0867
+  },
+  {
+    "sample_id": 11093,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 216.47,
+    "predicted_capacity_kn_m": 210.75,
+    "actual_tsai_wu": 1.5305,
+    "predicted_tsai_wu": 1.633
+  },
+  {
+    "sample_id": 1719,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 168.99,
+    "predicted_capacity_kn_m": 171.45,
+    "actual_tsai_wu": 6.1317,
+    "predicted_tsai_wu": 6.2427
+  },
+  {
+    "sample_id": 12580,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 193.44,
+    "predicted_capacity_kn_m": 187.07,
+    "actual_tsai_wu": 0.3416,
+    "predicted_tsai_wu": 0.3468
+  },
+  {
+    "sample_id": 1316,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 410.4,
+    "predicted_capacity_kn_m": 406.86,
+    "actual_tsai_wu": 0.8305,
+    "predicted_tsai_wu": 0.8301
+  },
+  {
+    "sample_id": 199,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 85.17,
+    "predicted_capacity_kn_m": 85.24,
+    "actual_tsai_wu": 26.3154,
+    "predicted_tsai_wu": 25.9307
+  },
+  {
+    "sample_id": 13486,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 283.64,
+    "predicted_capacity_kn_m": 274.79,
+    "actual_tsai_wu": 0.0267,
+    "predicted_tsai_wu": -0.0044
+  },
+  {
+    "sample_id": 10669,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 75.55,
+    "predicted_capacity_kn_m": 74.95,
+    "actual_tsai_wu": 1.265,
+    "predicted_tsai_wu": 1.2864
+  },
+  {
+    "sample_id": 13925,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 190.91,
+    "predicted_capacity_kn_m": 187.3,
+    "actual_tsai_wu": 4.576,
+    "predicted_tsai_wu": 4.7743
+  },
+  {
+    "sample_id": 13962,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 432.79,
+    "predicted_capacity_kn_m": 417.73,
+    "actual_tsai_wu": 0.2551,
+    "predicted_tsai_wu": 0.3139
+  },
+  {
+    "sample_id": 1909,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 160.53,
+    "predicted_capacity_kn_m": 162.64,
+    "actual_tsai_wu": 8.0264,
+    "predicted_tsai_wu": 7.9889
+  },
+  {
+    "sample_id": 12129,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 230.12,
+    "predicted_capacity_kn_m": 225.07,
+    "actual_tsai_wu": 2.1593,
+    "predicted_tsai_wu": 2.1198
+  },
+  {
+    "sample_id": 10806,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 287.05,
+    "predicted_capacity_kn_m": 291.1,
+    "actual_tsai_wu": 2.2819,
+    "predicted_tsai_wu": 2.2143
+  },
+  {
+    "sample_id": 4739,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 187.15,
+    "predicted_capacity_kn_m": 185.29,
+    "actual_tsai_wu": 0.2224,
+    "predicted_tsai_wu": 0.2518
+  },
+  {
+    "sample_id": 2756,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 2657.91,
+    "predicted_capacity_kn_m": 2623.97,
+    "actual_tsai_wu": -0.0001,
+    "predicted_tsai_wu": 0.0113
+  },
+  {
+    "sample_id": 10012,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 1108.22,
+    "predicted_capacity_kn_m": 1155.3,
+    "actual_tsai_wu": 0.0304,
+    "predicted_tsai_wu": 0.0183
+  },
+  {
+    "sample_id": 12786,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 433.26,
+    "predicted_capacity_kn_m": 444.67,
+    "actual_tsai_wu": 0.1904,
+    "predicted_tsai_wu": 0.0581
+  },
+  {
+    "sample_id": 10846,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 219.51,
+    "predicted_capacity_kn_m": 210.75,
+    "actual_tsai_wu": 8.9389,
+    "predicted_tsai_wu": 10.6514
+  },
+  {
+    "sample_id": 6218,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 83.14,
+    "predicted_capacity_kn_m": 83.14,
+    "actual_tsai_wu": 9.8108,
+    "predicted_tsai_wu": 10.0195
+  },
+  {
+    "sample_id": 13635,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 306.99,
+    "predicted_capacity_kn_m": 307.69,
+    "actual_tsai_wu": 2.6384,
+    "predicted_tsai_wu": 2.7065
+  },
+  {
+    "sample_id": 8250,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 293.58,
+    "predicted_capacity_kn_m": 292.47,
+    "actual_tsai_wu": 1.602,
+    "predicted_tsai_wu": 1.5517
+  },
+  {
+    "sample_id": 5031,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 221.22,
+    "predicted_capacity_kn_m": 222.67,
+    "actual_tsai_wu": 0.2931,
+    "predicted_tsai_wu": 0.3011
+  },
+  {
+    "sample_id": 10240,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 166.55,
+    "predicted_capacity_kn_m": 165.23,
+    "actual_tsai_wu": 2.1498,
+    "predicted_tsai_wu": 2.2166
+  },
+  {
+    "sample_id": 14381,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 264.75,
+    "predicted_capacity_kn_m": 272.63,
+    "actual_tsai_wu": 0.4758,
+    "predicted_tsai_wu": 0.4656
+  },
+  {
+    "sample_id": 3065,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 277.83,
+    "predicted_capacity_kn_m": 273.56,
+    "actual_tsai_wu": 0.2504,
+    "predicted_tsai_wu": 0.2631
+  },
+  {
+    "sample_id": 10680,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 445.94,
+    "predicted_capacity_kn_m": 434.56,
+    "actual_tsai_wu": 1.204,
+    "predicted_tsai_wu": 1.2282
+  },
+  {
+    "sample_id": 3965,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 376.37,
+    "predicted_capacity_kn_m": 363.85,
+    "actual_tsai_wu": 1.3619,
+    "predicted_tsai_wu": 1.4987
+  },
+  {
+    "sample_id": 9602,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 265.58,
+    "predicted_capacity_kn_m": 260.08,
+    "actual_tsai_wu": 0.4513,
+    "predicted_tsai_wu": 0.4636
+  },
+  {
+    "sample_id": 3388,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 751.4,
+    "predicted_capacity_kn_m": 755.24,
+    "actual_tsai_wu": 0.4092,
+    "predicted_tsai_wu": 0.4171
+  },
+  {
+    "sample_id": 6424,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 266.8,
+    "predicted_capacity_kn_m": 274.8,
+    "actual_tsai_wu": 0.1402,
+    "predicted_tsai_wu": 0.1646
+  },
+  {
+    "sample_id": 1085,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 461.32,
+    "predicted_capacity_kn_m": 441.39,
+    "actual_tsai_wu": 0.4073,
+    "predicted_tsai_wu": 0.4364
+  },
+  {
+    "sample_id": 1318,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 139.8,
+    "predicted_capacity_kn_m": 141.51,
+    "actual_tsai_wu": 0.8041,
+    "predicted_tsai_wu": 0.8308
+  },
+  {
+    "sample_id": 1688,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 563.99,
+    "predicted_capacity_kn_m": 592.13,
+    "actual_tsai_wu": 0.1357,
+    "predicted_tsai_wu": 0.1273
+  },
+  {
+    "sample_id": 3970,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 585.77,
+    "predicted_capacity_kn_m": 610.75,
+    "actual_tsai_wu": 0.9944,
+    "predicted_tsai_wu": 0.8979
+  },
+  {
+    "sample_id": 1218,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 701.04,
+    "predicted_capacity_kn_m": 718.13,
+    "actual_tsai_wu": 0.5106,
+    "predicted_tsai_wu": 0.5468
+  },
+  {
+    "sample_id": 12755,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 108.59,
+    "predicted_capacity_kn_m": 110.75,
+    "actual_tsai_wu": 5.2295,
+    "predicted_tsai_wu": 5.2269
+  },
+  {
+    "sample_id": 11583,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1234.05,
+    "predicted_capacity_kn_m": 1184.71,
+    "actual_tsai_wu": 0.0345,
+    "predicted_tsai_wu": 0.0072
+  },
+  {
+    "sample_id": 14733,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 188.17,
+    "predicted_capacity_kn_m": 188.8,
+    "actual_tsai_wu": 2.5468,
+    "predicted_tsai_wu": 2.6018
+  },
+  {
+    "sample_id": 12341,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 68.25,
+    "predicted_capacity_kn_m": 68.99,
+    "actual_tsai_wu": 54.3181,
+    "predicted_tsai_wu": 53.0819
+  },
+  {
+    "sample_id": 5672,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 218.03,
+    "predicted_capacity_kn_m": 213.47,
+    "actual_tsai_wu": 3.2317,
+    "predicted_tsai_wu": 3.2831
+  },
+  {
+    "sample_id": 4920,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 171.53,
+    "predicted_capacity_kn_m": 169.92,
+    "actual_tsai_wu": 11.5677,
+    "predicted_tsai_wu": 12.1009
+  },
+  {
+    "sample_id": 8697,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 5100.93,
+    "predicted_capacity_kn_m": 4773.39,
+    "actual_tsai_wu": -0.1278,
+    "predicted_tsai_wu": -0.131
+  },
+  {
+    "sample_id": 9312,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 85.09,
+    "predicted_capacity_kn_m": 85.5,
+    "actual_tsai_wu": 17.1739,
+    "predicted_tsai_wu": 17.4898
+  },
+  {
+    "sample_id": 13935,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 75.15,
+    "predicted_capacity_kn_m": 75.59,
+    "actual_tsai_wu": 5.0309,
+    "predicted_tsai_wu": 5.077
+  },
+  {
+    "sample_id": 4881,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 1328.53,
+    "predicted_capacity_kn_m": 1305.47,
+    "actual_tsai_wu": 0.0653,
+    "predicted_tsai_wu": 0.0986
+  },
+  {
+    "sample_id": 14702,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 91.53,
+    "predicted_capacity_kn_m": 91.59,
+    "actual_tsai_wu": 0.8876,
+    "predicted_tsai_wu": 0.9062
+  },
+  {
+    "sample_id": 6066,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 123.7,
+    "predicted_capacity_kn_m": 122.52,
+    "actual_tsai_wu": 0.2867,
+    "predicted_tsai_wu": 0.2812
+  },
+  {
+    "sample_id": 5489,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 343.77,
+    "predicted_capacity_kn_m": 330.14,
+    "actual_tsai_wu": 0.6243,
+    "predicted_tsai_wu": 0.6806
+  },
+  {
+    "sample_id": 4860,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 193.14,
+    "predicted_capacity_kn_m": 187.36,
+    "actual_tsai_wu": 8.0104,
+    "predicted_tsai_wu": 8.4579
+  },
+  {
+    "sample_id": 10491,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 168.41,
+    "predicted_capacity_kn_m": 169.15,
+    "actual_tsai_wu": 0.4139,
+    "predicted_tsai_wu": 0.4052
+  },
+  {
+    "sample_id": 6582,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 339.48,
+    "predicted_capacity_kn_m": 339.14,
+    "actual_tsai_wu": 0.4162,
+    "predicted_tsai_wu": 0.4323
+  },
+  {
+    "sample_id": 3290,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 115.21,
+    "predicted_capacity_kn_m": 113.43,
+    "actual_tsai_wu": 9.078,
+    "predicted_tsai_wu": 9.1745
+  },
+  {
+    "sample_id": 11787,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 176.45,
+    "predicted_capacity_kn_m": 180.34,
+    "actual_tsai_wu": 5.2692,
+    "predicted_tsai_wu": 5.1223
+  },
+  {
+    "sample_id": 12375,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 394.15,
+    "predicted_capacity_kn_m": 416.39,
+    "actual_tsai_wu": 1.6675,
+    "predicted_tsai_wu": 1.533
+  },
+  {
+    "sample_id": 5821,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 279.9,
+    "predicted_capacity_kn_m": 273.18,
+    "actual_tsai_wu": 4.2593,
+    "predicted_tsai_wu": 4.489
+  },
+  {
+    "sample_id": 2203,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 188.1,
+    "predicted_capacity_kn_m": 188.79,
+    "actual_tsai_wu": 1.6934,
+    "predicted_tsai_wu": 1.6507
+  },
+  {
+    "sample_id": 12173,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 211.43,
+    "predicted_capacity_kn_m": 211.22,
+    "actual_tsai_wu": 0.4326,
+    "predicted_tsai_wu": 0.4628
+  },
+  {
+    "sample_id": 5324,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 187.39,
+    "predicted_capacity_kn_m": 191.22,
+    "actual_tsai_wu": 0.585,
+    "predicted_tsai_wu": 0.5681
+  },
+  {
+    "sample_id": 6287,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 511.78,
+    "predicted_capacity_kn_m": 503.48,
+    "actual_tsai_wu": 0.5842,
+    "predicted_tsai_wu": 0.6133
+  },
+  {
+    "sample_id": 4350,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 504.68,
+    "predicted_capacity_kn_m": 515.16,
+    "actual_tsai_wu": 0.4276,
+    "predicted_tsai_wu": 0.4007
+  },
+  {
+    "sample_id": 7655,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 252.31,
+    "predicted_capacity_kn_m": 257.2,
+    "actual_tsai_wu": 1.9867,
+    "predicted_tsai_wu": 2.0429
+  },
+  {
+    "sample_id": 11987,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 470.17,
+    "predicted_capacity_kn_m": 485.01,
+    "actual_tsai_wu": 0.3526,
+    "predicted_tsai_wu": 0.3533
+  },
+  {
+    "sample_id": 6594,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 289.46,
+    "predicted_capacity_kn_m": 275.17,
+    "actual_tsai_wu": 0.5235,
+    "predicted_tsai_wu": 0.5675
+  },
+  {
+    "sample_id": 5425,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 8,
+    "actual_capacity_kn_m": 567.99,
+    "predicted_capacity_kn_m": 600.29,
+    "actual_tsai_wu": 0.0643,
+    "predicted_tsai_wu": 0.0411
+  },
+  {
+    "sample_id": 11014,
+    "material": "T300/5208 Carbon/Epoxy",
+    "num_plies": 16,
+    "actual_capacity_kn_m": 601.3,
+    "predicted_capacity_kn_m": 610.0,
+    "actual_tsai_wu": 0.4239,
+    "predicted_tsai_wu": 0.4134
+  },
+  {
+    "sample_id": 9739,
+    "material": "E-Glass/Epoxy",
+    "num_plies": 32,
+    "actual_capacity_kn_m": 390.51,
+    "predicted_capacity_kn_m": 379.17,
+    "actual_tsai_wu": 0.3153,
+    "predicted_tsai_wu": 0.3445
+  }
+]

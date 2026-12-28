@@ -1,0 +1,170 @@
+[
+  {
+    "id": "uniaxial_tension",
+    "title": "Uniaxial Tension",
+    "description": "Primary axial tensile load along 0\u00b0 structural axis (T300/5208 Carbon/Epoxy).",
+    "material": "T300/5208 Carbon/Epoxy",
+    "solver_mode": "pytorch_surrogate",
+    "elapsed_ms": 489.99,
+    "loads": {
+      "Nx": 350000.0,
+      "Ny": 0.0,
+      "Nxy": 0.0,
+      "Mx": 0.0,
+      "My": 0.0,
+      "Mxy": 0.0
+    },
+    "ai_optimal": {
+      "layup_notation": "[0/0/90/0/0/0/-45/45]s",
+      "layup": [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0,
+        -45,
+        45,
+        45,
+        -45,
+        0,
+        0,
+        0,
+        90,
+        0,
+        0
+      ],
+      "num_plies": 16,
+      "normalized_weight": 0.44444,
+      "failure_load_capacity_kn_m": 993.365,
+      "max_tsai_wu": 0.30387,
+      "load_to_weight_ratio_kn_m_per_kg": 310.426
+    },
+    "quasi_isotropic": {
+      "layup_notation": "[0/45/-45/90/0/45/-45/90]s",
+      "num_plies": 16,
+      "normalized_weight": 0.44444,
+      "failure_load_capacity_kn_m": 552.238,
+      "max_tsai_wu": 0.58439,
+      "load_to_weight_ratio_kn_m_per_kg": 172.574
+    },
+    "deltas": {
+      "weight_savings_pct": 0.0,
+      "failure_load_gain_pct": 79.88,
+      "same_ply_qi_failure_load_gain_pct": 79.88,
+      "load_to_weight_gain_pct": 79.88
+    }
+  },
+  {
+    "id": "pure_shear",
+    "title": "Pure Shear",
+    "description": "In-plane torsion/shear panel envelope favoring \u00b145\u00b0 fiber reinforcement (T300/5208).",
+    "material": "T300/5208 Carbon/Epoxy",
+    "solver_mode": "pytorch_surrogate",
+    "elapsed_ms": 506.07,
+    "loads": {
+      "Nx": 0.0,
+      "Ny": 0.0,
+      "Nxy": 250000.0,
+      "Mx": 0.0,
+      "My": 0.0,
+      "Mxy": 0.0
+    },
+    "ai_optimal": {
+      "layup_notation": "[-45/45/-45/-45/45/-45/45/45]s",
+      "layup": [
+        -45,
+        45,
+        -45,
+        -45,
+        45,
+        -45,
+        45,
+        45,
+        45,
+        45,
+        -45,
+        45,
+        -45,
+        -45,
+        45,
+        -45
+      ],
+      "num_plies": 16,
+      "normalized_weight": 0.44444,
+      "failure_load_capacity_kn_m": 703.792,
+      "max_tsai_wu": 0.26107,
+      "load_to_weight_ratio_kn_m_per_kg": 219.935
+    },
+    "quasi_isotropic": {
+      "layup_notation": "[0/45/-45/90/0/45/-45/90]s",
+      "num_plies": 16,
+      "normalized_weight": 0.44444,
+      "failure_load_capacity_kn_m": 406.05,
+      "max_tsai_wu": 0.51842,
+      "load_to_weight_ratio_kn_m_per_kg": 126.891
+    },
+    "deltas": {
+      "weight_savings_pct": 0.0,
+      "failure_load_gain_pct": 73.33,
+      "same_ply_qi_failure_load_gain_pct": 73.33,
+      "load_to_weight_gain_pct": 73.33
+    }
+  },
+  {
+    "id": "combined_biaxial_shear",
+    "title": "Combined Bi-Axial + Shear",
+    "description": "Multi-axial compression-tension + shear envelope (E-Glass/Epoxy).",
+    "material": "E-Glass/Epoxy",
+    "solver_mode": "pytorch_surrogate",
+    "elapsed_ms": 513.91,
+    "loads": {
+      "Nx": 200000.0,
+      "Ny": -75000.0,
+      "Nxy": 60000.0,
+      "Mx": 0.0,
+      "My": 0.0,
+      "Mxy": 0.0
+    },
+    "ai_optimal": {
+      "layup_notation": "[0/0/0/45/0/-45/45/-45]s",
+      "layup": [
+        0,
+        0,
+        0,
+        45,
+        0,
+        -45,
+        45,
+        -45,
+        -45,
+        45,
+        -45,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      "num_plies": 16,
+      "normalized_weight": 0.5,
+      "failure_load_capacity_kn_m": 290.261,
+      "max_tsai_wu": 0.65644,
+      "load_to_weight_ratio_kn_m_per_kg": 80.628
+    },
+    "quasi_isotropic": {
+      "layup_notation": "[0/45/-45/90/0/45/-45/90/0/45/-45/90/0/45/-45/90]s",
+      "num_plies": 32,
+      "normalized_weight": 1.0,
+      "failure_load_capacity_kn_m": 296.442,
+      "max_tsai_wu": 0.69429,
+      "load_to_weight_ratio_kn_m_per_kg": 41.173
+    },
+    "deltas": {
+      "weight_savings_pct": 50.0,
+      "failure_load_gain_pct": -2.08,
+      "same_ply_qi_failure_load_gain_pct": 95.83,
+      "load_to_weight_gain_pct": 95.83
+    }
+  }
+]
